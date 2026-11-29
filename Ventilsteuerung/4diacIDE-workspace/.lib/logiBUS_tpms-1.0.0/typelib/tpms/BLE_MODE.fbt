@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FBType Name="BLE_MODE" Comment="Switch BLE of logiBUS on or off">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 HR Agrartechnik GmbH&#10;&#10;This program and the accompanying materials are made available under the terms of the Eclipse Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0/&#10;&#10;SPDX-License-Identifier: EPL-2.0&#10;&#10;Event source. REQ switches BLE on (Enable = TRUE) or off; Save = TRUE also writes it to /data/wlan.ini ([general] ble).&#10;Access point and BLE never run together (Espressif coexistence C1): Enable while the WiFi runs in mode 2 or 3 is refused, switch the WiFi to mode 0 or 1 first (WIFI_MODE). WiFi station and BLE run together.&#10;IND when the BLE state changes (off, starting, scanning, refused). Packets = advertising packets received since boot.&#10;Boards without BLE (P4): QO = FALSE, STATUS 'no BLE on this board'.">
+	</Identification>
+	<VersionInfo Version="1.0" Author="Franz Höpfinger" Date="2026-11-29" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="logiBUS::tpms">
+	</CompilerInfo>
+	<InterfaceList>
+		<EventInputs>
+			<Event Name="INIT" Type="EInit" Comment="Service Initialization">
+				<With Var="QI"/>
+			</Event>
+			<Event Name="REQ" Type="Event" Comment="Switch BLE">
+				<With Var="QI"/>
+				<With Var="Enable"/>
+				<With Var="Save"/>
+			</Event>
+		</EventInputs>
+		<EventOutputs>
+			<Event Name="INITO" Type="EInit" Comment="Initialization Confirm">
+				<With Var="QO"/>
+				<With Var="STATUS"/>
+				<With Var="Scanning"/>
+				<With Var="Packets"/>
+			</Event>
+			<Event Name="CNF" Type="Event" Comment="Switching requested">
+				<With Var="QO"/>
+				<With Var="STATUS"/>
+				<With Var="Scanning"/>
+				<With Var="Packets"/>
+			</Event>
+			<Event Name="IND" Type="Event" Comment="BLE state changed">
+				<With Var="QO"/>
+				<With Var="STATUS"/>
+				<With Var="Scanning"/>
+				<With Var="Packets"/>
+			</Event>
+		</EventOutputs>
+		<InputVars>
+			<VarDeclaration Name="QI" Type="BOOL" Comment="Event Input Qualifier"/>
+			<VarDeclaration Name="Enable" Type="BOOL" Comment="TRUE = BLE on, FALSE = off"/>
+			<VarDeclaration Name="Save" Type="BOOL" Comment="Also write to /data/wlan.ini"/>
+		</InputVars>
+		<OutputVars>
+			<VarDeclaration Name="QO" Type="BOOL" Comment="Service Qualifier"/>
+			<VarDeclaration Name="STATUS" Type="STRING" Comment="Service Status"/>
+			<VarDeclaration Name="Scanning" Type="BOOL" Comment="BLE scan runs"/>
+			<VarDeclaration Name="Packets" Type="UDINT" Comment="Advertising packets received since boot"/>
+		</OutputVars>
+	</InterfaceList>
+	<Attribute Name="eclipse4diac::core::TypeHash" Value="''"/>
+</FBType>

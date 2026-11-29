@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FBType Name="TPMS_LEARN" Comment="Teach-in of BLE tire pressure sensors">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 HR Agrartechnik GmbH&#10;&#10;This program and the accompanying materials are made available under the terms of the Eclipse Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0/&#10;&#10;SPDX-License-Identifier: EPL-2.0&#10;&#10;Event source. REQ starts the teach-in for Seconds (max 600, 0 stops): BLE scans without the filter of the registered sensors, then the filter is set again by itself.&#10;IND when a sensor is seen that is not registered and when the teach-in ends, with Count and the newest sensor. GET reads sensor number Index and answers with CNF.&#10;Sensors whose label starts with 1..4 need no teach-in (the address follows from the label); the teach-in finds labels that are unreadable or of other positions.&#10;Needs the license FEATURE_BLE_TPMS and BLE switched on. Up to 16 unknown sensors are kept (the oldest is dropped).&#10;Boards without BLE (P4): QO = FALSE, STATUS 'no BLE on this board'.">
+	</Identification>
+	<VersionInfo Version="1.0" Author="Franz Höpfinger" Date="2026-11-29" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="logiBUS::tpms">
+	</CompilerInfo>
+	<InterfaceList>
+		<EventInputs>
+			<Event Name="INIT" Type="EInit" Comment="Service Initialization">
+				<With Var="QI"/>
+			</Event>
+			<Event Name="REQ" Type="Event" Comment="Start the teach-in for Seconds (0 = stop)">
+				<With Var="QI"/>
+				<With Var="Seconds"/>
+			</Event>
+			<Event Name="GET" Type="Event" Comment="Read sensor number Index">
+				<With Var="QI"/>
+				<With Var="Index"/>
+			</Event>
+		</EventInputs>
+		<EventOutputs>
+			<Event Name="INITO" Type="EInit" Comment="Initialization Confirm">
+				<With Var="QO"/>
+				<With Var="STATUS"/>
+			</Event>
+			<Event Name="CNF" Type="Event" Comment="Teach-in started/stopped or sensor read">
+				<With Var="QO"/>
+				<With Var="STATUS"/>
+				<With Var="Remaining"/>
+				<With Var="Count"/>
+				<With Var="ID"/>
+				<With Var="Pressure"/>
+				<With Var="Battery"/>
+				<With Var="RSSI"/>
+			</Event>
+			<Event Name="IND" Type="Event" Comment="New unknown sensor or teach-in ended">
+				<With Var="QO"/>
+				<With Var="STATUS"/>
+				<With Var="Remaining"/>
+				<With Var="Count"/>
+				<With Var="ID"/>
+				<With Var="Pressure"/>
+				<With Var="Battery"/>
+				<With Var="RSSI"/>
+			</Event>
+		</EventOutputs>
+		<InputVars>
+			<VarDeclaration Name="QI" Type="BOOL" Comment="Event Input Qualifier"/>
+			<VarDeclaration Name="Seconds" Type="UINT" Comment="Duration of the teach-in in s, 0 = stop" InitialValue="60"/>
+			<VarDeclaration Name="Index" Type="USINT" Comment="Sensor number, 0 = seen first"/>
+		</InputVars>
+		<OutputVars>
+			<VarDeclaration Name="QO" Type="BOOL" Comment="Service Qualifier"/>
+			<VarDeclaration Name="STATUS" Type="STRING" Comment="Service Status"/>
+			<VarDeclaration Name="Remaining" Type="UINT" Comment="Remaining seconds of the teach-in"/>
+			<VarDeclaration Name="Count" Type="USINT" Comment="Number of unknown sensors"/>
+			<VarDeclaration Name="ID" Type="STRING" Comment="Label of the sensor, 6 hex digits"/>
+			<VarDeclaration Name="Pressure" Type="UDINT" Comment="Pressure in Pa relative to the ambient"/>
+			<VarDeclaration Name="Battery" Type="USINT" Comment="Battery 0..100 %"/>
+			<VarDeclaration Name="RSSI" Type="SINT" Comment="Signal strength in dBm"/>
+		</OutputVars>
+	</InterfaceList>
+	<Attribute Name="eclipse4diac::core::TypeHash" Value="''"/>
+</FBType>
