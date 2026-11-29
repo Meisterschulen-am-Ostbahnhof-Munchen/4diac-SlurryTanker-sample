@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FBType Name="DS18B20A" Comment="Composite FB around DS18B20 with adapter output Temp (AR)">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 HR Agrartechnik GmbH&#10;&#10;This program and the accompanying materials are made available under the terms of the Eclipse Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0/&#10;&#10;SPDX-License-Identifier: EPL-2.0&#10;&#10;Plug Temp (AR) fires only with QO = TRUE (valid value). IND and CNF stay outside with QO, STATUS and ROMO, so a failing sensor is visible at runtime.">
+	</Identification>
+	<VersionInfo Organization="HR Agrartechnik GmbH" Version="1.0" Author="Franz Höpfinger" Date="2026-11-26" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="logiBUS::onewire">
+	</CompilerInfo>
+	<InterfaceList>
+		<EventInputs>
+			<Event Name="INIT" Type="EInit" Comment="Service Initialization">
+				<With Var="QI"/>
+				<With Var="ROM"/>
+				<With Var="Index"/>
+			</Event>
+			<Event Name="REQ" Type="Event" Comment="Read the last value">
+				<With Var="QI"/>
+			</Event>
+		</EventInputs>
+		<EventOutputs>
+			<Event Name="INITO" Type="EInit" Comment="Initialization Confirm">
+				<With Var="QO"/>
+				<With Var="STATUS"/>
+				<With Var="ROMO"/>
+			</Event>
+			<Event Name="CNF" Type="Event" Comment="Confirmation of Requested Service">
+				<With Var="QO"/>
+				<With Var="STATUS"/>
+				<With Var="ROMO"/>
+			</Event>
+			<Event Name="IND" Type="Event" Comment="New measurement or changed state">
+				<With Var="QO"/>
+				<With Var="STATUS"/>
+				<With Var="ROMO"/>
+			</Event>
+		</EventOutputs>
+		<InputVars>
+			<VarDeclaration Name="QI" Type="BOOL" Comment="Event Input Qualifier"/>
+			<VarDeclaration Name="ROM" Type="LWORD" Comment="ROM code of the sensor, 0 = use Index"/>
+			<VarDeclaration Name="Index" Type="USINT" Comment="Sensor in search order (0 = first), if ROM = 0"/>
+		</InputVars>
+		<OutputVars>
+			<VarDeclaration Name="QO" Type="BOOL" Comment="TRUE: Temp is valid"/>
+			<VarDeclaration Name="STATUS" Type="STRING" Comment="Service Status"/>
+			<VarDeclaration Name="ROMO" Type="LWORD" Comment="ROM code of the sensor used (0 = none)"/>
+		</OutputVars>
+		<Plugs>
+			<AdapterDeclaration Name="Temp" Type="adapter::types::unidirectional::AR" Comment="Temperature in °C, only valid values (QO = TRUE)" x="3600" y="800"/>
+		</Plugs>
+	</InterfaceList>
+	<FBNetwork>
+		<FB Name="DS18B20" Type="logiBUS::onewire::DS18B20" x="800" y="0">
+		</FB>
+		<FB Name="NurGueltig" Type="iec61499::events::E_PERMIT" Comment="Temp only with QO = TRUE" x="2400" y="800">
+		</FB>
+		<EventConnections>
+			<Connection Source="INIT" Destination="DS18B20.INIT"/>
+			<Connection Source="REQ" Destination="DS18B20.REQ"/>
+			<Connection Source="DS18B20.INITO" Destination="INITO"/>
+			<Connection Source="DS18B20.CNF" Destination="CNF"/>
+			<Connection Source="DS18B20.IND" Destination="IND"/>
+			<Connection Source="DS18B20.CNF" Destination="NurGueltig.EI"/>
+			<Connection Source="DS18B20.IND" Destination="NurGueltig.EI"/>
+			<Connection Source="NurGueltig.EO" Destination="Temp.E1"/>
+		</EventConnections>
+		<DataConnections>
+			<Connection Source="QI" Destination="DS18B20.QI"/>
+			<Connection Source="ROM" Destination="DS18B20.ROM"/>
+			<Connection Source="Index" Destination="DS18B20.Index"/>
+			<Connection Source="DS18B20.QO" Destination="QO"/>
+			<Connection Source="DS18B20.STATUS" Destination="STATUS"/>
+			<Connection Source="DS18B20.ROMO" Destination="ROMO"/>
+			<Connection Source="DS18B20.QO" Destination="NurGueltig.PERMIT"/>
+			<Connection Source="DS18B20.Temp" Destination="Temp.D1"/>
+		</DataConnections>
+	</FBNetwork>
+	<Attribute Name="eclipse4diac::core::TypeHash" Value="''"/>
+	<Attribute Name="Documentation" Type="CDATA"><![CDATA[<h1>DS18B20A</h1>
+
+<h2>🇩🇪 Deutsch</h2>
+
+<p>Composite-Baustein um <code>DS18B20</code> mit Adapter-Ausgang: Der Plug <code>Temp</code> (Adapter <code>AR</code>) liefert die Temperatur in °C.</p>
+
+<ul>
+	<li><strong>INIT</strong>, <strong>REQ</strong>, <code>QI</code>, <code>ROM</code>, <code>Index</code>: wie <code>DS18B20</code>, werden durchgereicht.</li>
+	<li><strong>Plug Temp</strong>: feuert bei <code>IND</code> und <code>CNF</code>, aber nur mit <code>QO</code> = TRUE. Ungültige Werte (Sensor fehlt, Lesefehler, 85-°C-Startwert) werden nicht weitergegeben.</li>
+	<li><strong>IND</strong>, <strong>CNF</strong> mit <code>QO</code>, <code>STATUS</code>, <code>ROMO</code> bleiben nach außen, damit ein Sensorausfall zur Laufzeit im Watch sichtbar ist.</li>
+</ul>
+
+<h2>🇬🇧 English</h2>
+
+<p>Composite block around <code>DS18B20</code> with adapter output: plug <code>Temp</code> (adapter <code>AR</code>) delivers the temperature in °C.</p>
+
+<ul>
+	<li><strong>INIT</strong>, <strong>REQ</strong>, <code>QI</code>, <code>ROM</code>, <code>Index</code>: same as <code>DS18B20</code>, passed through.</li>
+	<li><strong>Plug Temp</strong>: fires on <code>IND</code> and <code>CNF</code>, but only with <code>QO</code> = TRUE. Invalid values (sensor missing, read error, 85 °C power-on value) are not passed on.</li>
+	<li><strong>IND</strong>, <strong>CNF</strong> with <code>QO</code>, <code>STATUS</code>, <code>ROMO</code> stay outside, so a sensor failure is visible at runtime.</li>
+</ul>
+]]></Attribute>
+</FBType>

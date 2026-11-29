@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Manifest xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="platform:/resource/org.eclipse.fordiac.ide.library.model/model/library.xsd" Scope="Library">
+  <Dependencies>
+    <Required SymbolicName="core" Version="3.0.0"/>
+  </Dependencies>
+  <Product Comment="BLE-Reifendrucksensoren (Clover) und BLE-Schalter am logiBUS - entspricht dem FORTE-Modul logiBUS-tpms" Name="logiBUS_tpms" SymbolicName="logiBUS_tpms">
+    <VersionInfo Author="HR Agrartechnik GmbH" Date="2026-11-29" Version="1.0.0"/>
+  </Product>
+</Manifest>
