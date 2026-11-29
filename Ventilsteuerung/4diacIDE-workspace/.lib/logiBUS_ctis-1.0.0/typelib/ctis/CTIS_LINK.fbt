@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FBType Name="CTIS_LINK" Comment="CTIS coupling on ISOBUS (PGN 0xFFEB), also with the compressor unit CompCon">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 HR Agrartechnik GmbH&#10;&#10;This program and the accompanying materials are made available under the terms of the Eclipse Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0/&#10;&#10;SPDX-License-Identifier: EPL-2.0&#10;&#10;Connects the firmware component ctis_link to the application over the adapter CTIS (plug). Plug it into CTIS_LINK_SPLIT or into an own composite with an ACTIS socket.&#10;Switched on in /data/functionalities.ini: [ctis_link] enabled = 1, max_peers = 1..2.&#10;Partners are found by their NAME: Function 38 (Tire Pressure Control), Manufacturer 1116, Function Instance 0. The compressor unit CompCon (Compressor Control) is a partner with Device Class 13; logiBUS becomes a CompCon with Device_class = 13 in /data/device.ini. The NAME of logiBUS itself is set in /data/device.ini; old CTIS devices only see logiBUS with the same values.&#10;INIT: QO = TRUE if ctis_link is enabled; STATUS tells why it is not ready. Only one CTIS_LINK per resource is useful.&#10;Bit exact with the existing CTIS devices, so logiBUS and CTIS can run mixed on one bus.">
+	</Identification>
+	<VersionInfo Version="1.0" Author="Franz Höpfinger" Date="2026-11-30" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="logiBUS::ctis">
+	</CompilerInfo>
+	<InterfaceList>
+		<EventInputs>
+			<Event Name="INIT" Type="EInit" Comment="Service Initialization">
+				<With Var="QI"/>
+			</Event>
+		</EventInputs>
+		<EventOutputs>
+			<Event Name="INITO" Type="EInit" Comment="Initialization Confirm">
+				<With Var="QO"/>
+				<With Var="STATUS"/>
+			</Event>
+		</EventOutputs>
+		<InputVars>
+			<VarDeclaration Name="QI" Type="BOOL" Comment="Event Input Qualifier"/>
+		</InputVars>
+		<OutputVars>
+			<VarDeclaration Name="QO" Type="BOOL" Comment="Service Qualifier"/>
+			<VarDeclaration Name="STATUS" Type="STRING" Comment="Service Status"/>
+		</OutputVars>
+		<Plugs>
+			<AdapterDeclaration Name="CTIS" Type="logiBUS::ctis::ACTIS" Comment="to the application (CTIS_LINK_SPLIT or own composite)" x="2000" y="0"/>
+		</Plugs>
+	</InterfaceList>
+	<Attribute Name="eclipse4diac::core::TypeHash" Value="''"/>
+</FBType>
