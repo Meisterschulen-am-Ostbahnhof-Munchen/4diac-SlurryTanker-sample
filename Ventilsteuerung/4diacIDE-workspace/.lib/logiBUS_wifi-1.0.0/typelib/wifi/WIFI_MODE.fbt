@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FBType Name="WIFI_MODE" Comment="Switch the WiFi mode of logiBUS">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 HR Agrartechnik GmbH&#10;&#10;This program and the accompanying materials are made available under the terms of the Eclipse Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0/&#10;&#10;SPDX-License-Identifier: EPL-2.0&#10;&#10;INIT switches nothing. REQ switches to Mode. Save = TRUE also writes the mode to /data/wlan.ini (kept after restart).&#10;Boards without WiFi (P4): QO = FALSE, STATUS 'no WiFi on this board'.&#10;Note: a mode change or stopping WiFi cuts an IDE connection that runs over the same WiFi.">
+	</Identification>
+	<VersionInfo Version="1.0" Author="Franz Höpfinger" Date="2026-11-27" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="logiBUS::wifi">
+	</CompilerInfo>
+	<InterfaceList>
+		<EventInputs>
+			<Event Name="INIT" Type="EInit" Comment="Service Initialization (switches nothing)">
+				<With Var="QI"/>
+				<With Var="Mode"/>
+				<With Var="Save"/>
+			</Event>
+			<Event Name="REQ" Type="Event" Comment="Switch to Mode">
+				<With Var="QI"/>
+				<With Var="Mode"/>
+				<With Var="Save"/>
+			</Event>
+		</EventInputs>
+		<EventOutputs>
+			<Event Name="INITO" Type="EInit" Comment="Initialization Confirm">
+				<With Var="QO"/>
+				<With Var="STATUS"/>
+			</Event>
+			<Event Name="CNF" Type="Event" Comment="Confirmation of Requested Service">
+				<With Var="QO"/>
+				<With Var="STATUS"/>
+			</Event>
+		</EventOutputs>
+		<InputVars>
+			<VarDeclaration Name="QI" Type="BOOL" Comment="Event Input Qualifier"/>
+			<VarDeclaration Name="Mode" Type="USINT" Comment="0 = off, 1 = STA, 2 = AP, 3 = APSTA"/>
+			<VarDeclaration Name="Save" Type="BOOL" Comment="TRUE: write the mode to /data/wlan.ini"/>
+		</InputVars>
+		<OutputVars>
+			<VarDeclaration Name="QO" Type="BOOL" Comment="Service Qualifier"/>
+			<VarDeclaration Name="STATUS" Type="STRING" Comment="Service Status"/>
+		</OutputVars>
+	</InterfaceList>
+	<Attribute Name="eclipse4diac::core::TypeHash" Value="''"/>
+</FBType>

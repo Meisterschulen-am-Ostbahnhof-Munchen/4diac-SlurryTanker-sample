@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FBType Name="WIFI_AP" Comment="Configure the WiFi access point of logiBUS">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 HR Agrartechnik GmbH&#10;&#10;This program and the accompanying materials are made available under the terms of the Eclipse Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0/&#10;&#10;SPDX-License-Identifier: EPL-2.0&#10;&#10;INIT reads only QI. REQ applies SSID, Password, Channel and MaxClients. Password empty = open network, otherwise 8..63 characters. Save = TRUE writes the settings to /data/wlan.ini.&#10;Boards without WiFi (P4): QO = FALSE, STATUS 'no WiFi on this board'.&#10;Note: a mode change or stopping WiFi cuts an IDE connection that runs over the same WiFi.">
+	</Identification>
+	<VersionInfo Version="1.0" Author="Franz Höpfinger" Date="2026-11-27" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="logiBUS::wifi">
+	</CompilerInfo>
+	<InterfaceList>
+		<EventInputs>
+			<Event Name="INIT" Type="EInit" Comment="Service Initialization">
+				<With Var="QI"/>
+			</Event>
+			<Event Name="REQ" Type="Event" Comment="Apply the settings">
+				<With Var="QI"/>
+				<With Var="SSID"/>
+				<With Var="Password"/>
+				<With Var="Channel"/>
+				<With Var="MaxClients"/>
+				<With Var="Save"/>
+			</Event>
+		</EventInputs>
+		<EventOutputs>
+			<Event Name="INITO" Type="EInit" Comment="Initialization Confirm">
+				<With Var="QO"/>
+				<With Var="STATUS"/>
+			</Event>
+			<Event Name="CNF" Type="Event" Comment="Confirmation of Requested Service">
+				<With Var="QO"/>
+				<With Var="STATUS"/>
+			</Event>
+		</EventOutputs>
+		<InputVars>
+			<VarDeclaration Name="QI" Type="BOOL" Comment="Event Input Qualifier"/>
+			<VarDeclaration Name="SSID" Type="STRING" Comment="Network name of the access point"/>
+			<VarDeclaration Name="Password" Type="STRING" Comment="Empty = open, otherwise 8..63 characters"/>
+			<VarDeclaration Name="Channel" Type="USINT" Comment="WiFi channel 1..13" InitialValue="1"/>
+			<VarDeclaration Name="MaxClients" Type="USINT" Comment="Max. clients 1..10" InitialValue="4"/>
+			<VarDeclaration Name="Save" Type="BOOL" Comment="TRUE: write the settings to /data/wlan.ini"/>
+		</InputVars>
+		<OutputVars>
+			<VarDeclaration Name="QO" Type="BOOL" Comment="Service Qualifier"/>
+			<VarDeclaration Name="STATUS" Type="STRING" Comment="Service Status"/>
+		</OutputVars>
+	</InterfaceList>
+	<Attribute Name="eclipse4diac::core::TypeHash" Value="''"/>
+</FBType>

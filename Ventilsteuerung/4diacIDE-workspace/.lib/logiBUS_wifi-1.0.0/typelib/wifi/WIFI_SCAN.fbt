@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FBType Name="WIFI_SCAN" Comment="Scan for WiFi networks">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 HR Agrartechnik GmbH&#10;&#10;This program and the accompanying materials are made available under the terms of the Eclipse Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0/&#10;&#10;SPDX-License-Identifier: EPL-2.0&#10;&#10;Event source. REQ starts the scan, CNF reports 'scan started'. IND when the scan is finished, with Count and the strongest network.&#10;GET reads hit number Index (0 = strongest network) and answers with CNF. Auth = wifi_auth_mode_t (0 = open).&#10;Up to 8 FBs with IND at the same time.&#10;Boards without WiFi (P4): QO = FALSE, STATUS 'no WiFi on this board'.&#10;Note: a mode change or stopping WiFi cuts an IDE connection that runs over the same WiFi.">
+	</Identification>
+	<VersionInfo Version="1.0" Author="Franz Höpfinger" Date="2026-11-27" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="logiBUS::wifi">
+	</CompilerInfo>
+	<InterfaceList>
+		<EventInputs>
+			<Event Name="INIT" Type="EInit" Comment="Service Initialization">
+				<With Var="QI"/>
+			</Event>
+			<Event Name="REQ" Type="Event" Comment="Start the scan">
+				<With Var="QI"/>
+			</Event>
+			<Event Name="GET" Type="Event" Comment="Read hit number Index">
+				<With Var="QI"/>
+				<With Var="Index"/>
+			</Event>
+		</EventInputs>
+		<EventOutputs>
+			<Event Name="INITO" Type="EInit" Comment="Initialization Confirm">
+				<With Var="QO"/>
+				<With Var="STATUS"/>
+			</Event>
+			<Event Name="CNF" Type="Event" Comment="Scan started or hit read">
+				<With Var="QO"/>
+				<With Var="STATUS"/>
+				<With Var="Count"/>
+				<With Var="SSID"/>
+				<With Var="RSSI"/>
+				<With Var="Channel"/>
+				<With Var="Auth"/>
+			</Event>
+			<Event Name="IND" Type="Event" Comment="Scan finished">
+				<With Var="QO"/>
+				<With Var="STATUS"/>
+				<With Var="Count"/>
+				<With Var="SSID"/>
+				<With Var="RSSI"/>
+				<With Var="Channel"/>
+				<With Var="Auth"/>
+			</Event>
+		</EventOutputs>
+		<InputVars>
+			<VarDeclaration Name="QI" Type="BOOL" Comment="Event Input Qualifier"/>
+			<VarDeclaration Name="Index" Type="UINT" Comment="Hit number, 0 = strongest network"/>
+		</InputVars>
+		<OutputVars>
+			<VarDeclaration Name="QO" Type="BOOL" Comment="Service Qualifier"/>
+			<VarDeclaration Name="STATUS" Type="STRING" Comment="Service Status"/>
+			<VarDeclaration Name="Count" Type="UINT" Comment="Number of networks found"/>
+			<VarDeclaration Name="SSID" Type="STRING" Comment="Network name"/>
+			<VarDeclaration Name="RSSI" Type="SINT" Comment="Signal strength in dBm"/>
+			<VarDeclaration Name="Channel" Type="USINT" Comment="WiFi channel"/>
+			<VarDeclaration Name="Auth" Type="USINT" Comment="Authentication (wifi_auth_mode_t, 0 = open)"/>
+		</OutputVars>
+	</InterfaceList>
+	<Attribute Name="eclipse4diac::core::TypeHash" Value="''"/>
+</FBType>

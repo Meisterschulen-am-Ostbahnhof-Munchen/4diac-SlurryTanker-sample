@@ -271,6 +271,7 @@ PREFIX_TO_LIB = {
     "logiBUS::signalprocessing": "logiBUS_signalprocessing_adapter",
     "logiBUS::storage": "logiBUS_storage_esp32",
     "logiBUS::onewire": "logiBUS_onewire",
+    "logiBUS::wifi": "logiBUS_wifi",
     "logiBUS::utils": "logiBUS_utils",
     "logiBUS::version": "logiBUS_version",
 }
@@ -523,6 +524,7 @@ LIB_VERSIONS = {
     "logiBUS_storage": "3.0.0",
     "logiBUS_storage_esp32": "3.0.0",
     "logiBUS_onewire": "1.0.0",
+    "logiBUS_wifi": "1.0.0",
     "logiBUS_utils": "3.0.0",
     "logiBUS_utils_adapter": "3.0.0",
     "logiBUS_version": "3.0.0",
@@ -585,6 +587,7 @@ LIB_DIR_NAME = {
     "logiBUS_storage": "logiBUS_storage-3.0.0",
     "logiBUS_storage_esp32": "logiBUS_storage_esp32-3.0.0",
     "logiBUS_onewire": "logiBUS_onewire-1.0.0",
+    "logiBUS_wifi": "logiBUS_wifi-1.0.0",
     "logiBUS_utils": "logiBUS_utils-3.0.0",
     "logiBUS_utils_adapter": "logiBUS_utils_adapter-3.0.0",
     "logiBUS_version": "logiBUS_version-3.0.0",
