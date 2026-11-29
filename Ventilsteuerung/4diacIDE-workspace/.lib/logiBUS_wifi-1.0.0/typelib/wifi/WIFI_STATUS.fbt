@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FBType Name="WIFI_STATUS" Comment="State of the WiFi of logiBUS (mode, station, access point)">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 HR Agrartechnik GmbH&#10;&#10;This program and the accompanying materials are made available under the terms of the Eclipse Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0/&#10;&#10;SPDX-License-Identifier: EPL-2.0&#10;&#10;Event source. IND on every change of mode, station state, IP, number of AP clients or scan result. REQ reads the current state.&#10;Up to 8 FBs with IND at the same time.&#10;Boards without WiFi (P4): QO = FALSE, STATUS 'no WiFi on this board'.&#10;Note: a mode change or stopping WiFi cuts an IDE connection that runs over the same WiFi.">
+	</Identification>
+	<VersionInfo Version="1.0" Author="Franz Höpfinger" Date="2026-11-27" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="logiBUS::wifi">
+	</CompilerInfo>
+	<InterfaceList>
+		<EventInputs>
+			<Event Name="INIT" Type="EInit" Comment="Service Initialization">
+				<With Var="QI"/>
+			</Event>
+			<Event Name="REQ" Type="Event" Comment="Read the current state">
+				<With Var="QI"/>
+			</Event>
+		</EventInputs>
+		<EventOutputs>
+			<Event Name="INITO" Type="EInit" Comment="Initialization Confirm">
+				<With Var="QO"/>
+				<With Var="STATUS"/>
+				<With Var="Mode"/>
+				<With Var="StaConnected"/>
+				<With Var="SSID"/>
+				<With Var="IP"/>
+				<With Var="RSSI"/>
+				<With Var="ApClients"/>
+				<With Var="ApIP"/>
+			</Event>
+			<Event Name="CNF" Type="Event" Comment="Confirmation of Requested Service">
+				<With Var="QO"/>
+				<With Var="STATUS"/>
+				<With Var="Mode"/>
+				<With Var="StaConnected"/>
+				<With Var="SSID"/>
+				<With Var="IP"/>
+				<With Var="RSSI"/>
+				<With Var="ApClients"/>
+				<With Var="ApIP"/>
+			</Event>
+			<Event Name="IND" Type="Event" Comment="WiFi state changed">
+				<With Var="QO"/>
+				<With Var="STATUS"/>
+				<With Var="Mode"/>
+				<With Var="StaConnected"/>
+				<With Var="SSID"/>
+				<With Var="IP"/>
+				<With Var="RSSI"/>
+				<With Var="ApClients"/>
+				<With Var="ApIP"/>
+			</Event>
+		</EventOutputs>
+		<InputVars>
+			<VarDeclaration Name="QI" Type="BOOL" Comment="Event Input Qualifier"/>
+		</InputVars>
+		<OutputVars>
+			<VarDeclaration Name="QO" Type="BOOL" Comment="Service Qualifier"/>
+			<VarDeclaration Name="STATUS" Type="STRING" Comment="Service Status"/>
+			<VarDeclaration Name="Mode" Type="USINT" Comment="0 = off, 1 = STA, 2 = AP, 3 = APSTA"/>
+			<VarDeclaration Name="StaConnected" Type="BOOL" Comment="TRUE: station connected to a network"/>
+			<VarDeclaration Name="SSID" Type="STRING" Comment="Network of the station"/>
+			<VarDeclaration Name="IP" Type="STRING" Comment="IP address of the station"/>
+			<VarDeclaration Name="RSSI" Type="SINT" Comment="Signal strength of the station in dBm"/>
+			<VarDeclaration Name="ApClients" Type="USINT" Comment="Clients connected to the access point"/>
+			<VarDeclaration Name="ApIP" Type="STRING" Comment="IP address of the access point"/>
+		</OutputVars>
+	</InterfaceList>
+	<Attribute Name="eclipse4diac::core::TypeHash" Value="''"/>
+</FBType>
