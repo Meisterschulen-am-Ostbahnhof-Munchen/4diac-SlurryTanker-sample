@@ -3,7 +3,7 @@
   <Dependencies>
     <Required SymbolicName="core" Version="3.0.0"/>
   </Dependencies>
-  <Product Comment="BLE-Reifendrucksensoren (Clover) und BLE-Schalter am logiBUS - entspricht dem FORTE-Modul logiBUS-tpms" Name="logiBUS_tpms" SymbolicName="logiBUS_tpms">
+  <Product Comment="BLE-Reifendrucksensoren (Clover, Sysgration) und BLE-Schalter am logiBUS - entspricht dem FORTE-Modul logiBUS-tpms" Name="logiBUS_tpms" SymbolicName="logiBUS_tpms">
     <VersionInfo Author="HR Agrartechnik GmbH" Date="2026-11-29" Version="1.0.0"/>
   </Product>
 </Manifest>
