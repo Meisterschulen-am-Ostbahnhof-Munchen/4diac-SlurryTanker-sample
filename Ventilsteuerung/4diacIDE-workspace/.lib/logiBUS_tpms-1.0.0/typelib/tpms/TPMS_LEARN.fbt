@@ -58,7 +58,7 @@
 			<VarDeclaration Name="Count" Type="USINT" Comment="Number of unknown sensors"/>
 			<VarDeclaration Name="ID" Type="STRING" Comment="Label of the sensor (Clover 6, Sysgration 5 hex digits)"/>
 			<VarDeclaration Name="Pressure" Type="UDINT" Comment="Pressure in Pa relative to the ambient"/>
-			<VarDeclaration Name="Battery" Type="USINT" Comment="Battery 0..100 %"/>
+			<VarDeclaration Name="Battery" Type="USINT" Comment="Battery 0..100 %, 255 = not sent, 0 = failure"/>
 			<VarDeclaration Name="RSSI" Type="SINT" Comment="Signal strength in dBm"/>
 		</OutputVars>
 	</InterfaceList>

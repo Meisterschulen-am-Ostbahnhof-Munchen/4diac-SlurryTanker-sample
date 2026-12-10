@@ -50,8 +50,8 @@
 			<VarDeclaration Name="QO" Type="BOOL" Comment="Service Qualifier"/>
 			<VarDeclaration Name="STATUS" Type="STRING" Comment="Service Status"/>
 			<VarDeclaration Name="Pressure" Type="UDINT" Comment="Pressure in Pa relative to the ambient"/>
-			<VarDeclaration Name="Temp" Type="REAL" Comment="Temperature in degC"/>
-			<VarDeclaration Name="Battery" Type="USINT" Comment="Battery 0..100 %"/>
+			<VarDeclaration Name="Temp" Type="REAL" Comment="Temperature in degC, invalid on battery failure"/>
+			<VarDeclaration Name="Battery" Type="USINT" Comment="Battery 0..100 %, 255 = not sent, 0 = failure"/>
 			<VarDeclaration Name="Leak" Type="BOOL" Comment="Leak reported by the sensor"/>
 			<VarDeclaration Name="RSSI" Type="SINT" Comment="Signal strength of the last packet in dBm"/>
 			<VarDeclaration Name="Age" Type="TIME" Comment="Time since the last packet"/>
