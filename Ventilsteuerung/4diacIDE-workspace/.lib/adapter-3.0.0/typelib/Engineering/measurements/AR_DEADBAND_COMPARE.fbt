@@ -2,11 +2,11 @@
 <FBType Name="AR_DEADBAND_COMPARE" Comment="Vergleicht einen REAL-Messwert gegen ein Fenster [WINDOW_MIN, WINDOW_MAX]: ABOVE&#10;(Y &gt; WINDOW_MAX), BELOW (Y &lt; WINDOW_MIN), CENTERED (dazwischen). Fuer ein&#10;symmetrisches Totband um Null WINDOW_MIN=-Totband/WINDOW_MAX=+Totband setzen&#10;(z.B. Lenkwinkel-Zentrierung); genauso fuer ein beliebiges Fenster nutzbar (z.B.&#10;Farbgrenzen). Jedes Plug feuert sein Event bei Y-Aenderung nur, wenn sich sein&#10;eigener Wert tatsaechlich aendert (nicht bei jedem Y-Update alle drei); bei&#10;WINDOW_MIN/WINDOW_MAX-Aenderung (in der Praxis meist nur einmal beim Start)&#10;werden der Einfachheit halber immer alle drei neu gesetzt.">
 	<Identification Standard="61499-2" Description="Fenstervergleich / Totbandauswertung für AR-Messwerte (ABOVE, BELOW, CENTERED)">
 	</Identification>
-	<VersionInfo Version="2.0" Author="Franz Höpfinger" Date="2026-09-11" Remarks="Verallgemeinert von symmetrischem Totband (1 DEADBAND-Socket) auf beliebiges Fenster (WINDOW_MIN/WINDOW_MAX) - z.B. fuer FillWindowFS_AR nutzbar. Y-Aenderung setzt ABOVE/BELOW/CENTERED jetzt nur noch einzeln bei tatsaechlicher Aenderung (vorher immer alle drei).">
+	<VersionInfo Version="2.0" Author="Franz Höpfinger" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-09-11" Remarks="Verallgemeinert von symmetrischem Totband (1 DEADBAND-Socket) auf beliebiges Fenster (WINDOW_MIN/WINDOW_MAX) - z.B. fuer FillWindowFS_AR nutzbar. Y-Aenderung setzt ABOVE/BELOW/CENTERED jetzt nur noch einzeln bei tatsaechlicher Aenderung (vorher immer alle drei).">
 	</VersionInfo>
-	<VersionInfo Version="1.1" Author="Franz Höpfinger" Date="2026-09-11" Remarks="DEADBAND von InputVar auf AR-Socket umgestellt (konsistent mit Y) - fester Wert weiterhin ueber adapter::types::unidirectional::AR::initval::initval_AR moeglich">
+	<VersionInfo Version="1.1" Author="Franz Höpfinger" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-09-11" Remarks="DEADBAND von InputVar auf AR-Socket umgestellt (konsistent mit Y) - fester Wert weiterhin ueber adapter::types::unidirectional::AR::initval::initval_AR moeglich">
 	</VersionInfo>
-	<VersionInfo Version="1.0" Author="Franz Höpfinger" Date="2026-09-11" Remarks="initial implementation - fuer Achslenkung-Mittelpunkt-Automatik, generisch fuer jede Totband-Zentrierung (z.B. spaeter Hangausgleich)">
+	<VersionInfo Version="1.0" Author="Franz Höpfinger" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-09-11" Remarks="initial implementation - fuer Achslenkung-Mittelpunkt-Automatik, generisch fuer jede Totband-Zentrierung (z.B. spaeter Hangausgleich)">
 	</VersionInfo>
 	<CompilerInfo packageName="adapter::Engineering::measurements">
 	</CompilerInfo>

@@ -2,9 +2,9 @@
 <FBType Name="FT_PIWL" Comment="PI Controller with Anti-Windup">
 	<Identification Standard="61499-1" Description="version 1.3&#9;11. mar. 2009&#10;programmer &#9;hugo&#10;tested by&#9;&#9;oscat&#10;&#10;FT_PIWL is a PI controller.&#10;The PID controller works according to the fomula Y = IN *(KP+ KI * INTEG(e) ).&#10;a rst will reset the integrator to 0&#10;lim_h and Lim_l set the possible output range of the controller.&#10;the output flag lim will signal that the output limits are active.&#10;the integrator ist equipped with anti wind-up circuitry which limits trhe total output ranke to lim_l and lim_h&#10;&#10;default values for KP = 1, KI = 1, ILIM_L = -1E37, iLIM_H = +1E38.">
 	</Identification>
-	<VersionInfo Version="1.1" Author="Franz Höpfinger" Date="2026-11-14" Remarks="Event TRK: Integrator nachfuehren (stossfreie Umschaltung Hand/Automatik)">
+	<VersionInfo Version="1.1" Author="Franz Höpfinger" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-11-14" Remarks="Event TRK: Integrator nachfuehren (stossfreie Umschaltung Hand/Automatik)">
 	</VersionInfo>
-	<VersionInfo Version="1.0" Author="Coding-Assistent" Date="2025-12-19" Remarks="initial API and implementation and/or initial documentation">
+	<VersionInfo Version="1.0" Author="Coding-Assistent" Organization="Meisterschulen am Ostbahnhof, München" Date="2025-12-19" Remarks="initial API and implementation and/or initial documentation">
 	</VersionInfo>
 	<CompilerInfo packageName="OSCAT::Basic::POUs::Engineering::Control">
 		<Import declaration="OSCAT::Basic::POUs::Engineering::measurements::T_PLC_US"/>

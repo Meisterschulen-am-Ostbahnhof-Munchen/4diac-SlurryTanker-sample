@@ -2,9 +2,9 @@
 <GlobalConstants Name="storageStatusMessages" Comment="Global constants for storage status messages (INI and NVS)">
 	<Identification Standard="61499-1">
 	</Identification>
-	<VersionInfo Version="1.2" Author="franz" Date="2026-08-01" Remarks="added read-only settings error message">
+	<VersionInfo Version="1.2" Author="franz" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-08-01" Remarks="added read-only settings error message">
 	</VersionInfo>
-	<VersionInfo Version="1.1" Author="franz" Date="2026-06-13">
+	<VersionInfo Version="1.1" Author="franz" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-06-13">
 	</VersionInfo>
 	<CompilerInfo packageName="logiBUS::storage::const">
 	</CompilerInfo>

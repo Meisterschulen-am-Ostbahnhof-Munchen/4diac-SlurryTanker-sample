@@ -2,7 +2,7 @@
 <FBType Name="FsPut" Comment="Copy a local file to the file server">
 	<Identification Standard="61499-2" Description="Uses iso_FscWriteFileToServer() or iso_FscAppendFileToServer() of the CCI ISOBUS driver (ISO 11783-13). \n&#10;Client is NmDestin.s16OwnCfHnd, file server is NmDestin.s16Handle (e.g. found with NmGetCfInfo, NAME function 61). \n&#10;The connection is opened and closed by the driver. One job at a time: REQ during a job gives ERR with s16Status E_BUSY. \n&#10;Every REQ ends with exactly one CNF or ERR. \n&#10;Local paths: only below /data/fs/, with a logiBUS file server (manufacturer code 1116) below /data/. Paths with .. are refused. \n&#10;The local file (at most 1 MB) is loaded into PSRAM by a worker task. The driver reports no progress during the transfer.">
 	</Identification>
-	<VersionInfo Version="1.0" Author="Franz Höpfinger" Date="2026-11-25" Remarks="initial API and implementation and/or initial documentation">
+	<VersionInfo Version="1.0" Author="Franz Höpfinger" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-11-25" Remarks="initial API and implementation and/or initial documentation">
 	</VersionInfo>
 	<CompilerInfo packageName="isobus::fs">
 		<Import declaration="isobus::pgn::ISONETEVENT_T"/>

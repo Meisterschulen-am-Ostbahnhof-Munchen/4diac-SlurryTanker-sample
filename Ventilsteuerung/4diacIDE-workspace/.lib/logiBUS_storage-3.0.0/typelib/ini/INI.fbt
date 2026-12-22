@@ -6,7 +6,7 @@
 	</VersionInfo>
 	<VersionInfo Organization="HR Agrartechnik GmbH" Version="3.1" Author="Franz Höpfinger" Date="2026-06-12" Remarks="added Error Handling">
 	</VersionInfo>
-	<VersionInfo Version="3.0" Author="Patrick Aigner" Date="2025-04-14" Remarks="changed package">
+	<VersionInfo Version="3.0" Author="Patrick Aigner" Organization="Eclipse Foundation" Date="2025-04-14" Remarks="changed package">
 	</VersionInfo>
 	<VersionInfo Organization="HR Agrartechnik GmbH" Version="1.0" Author="Franz Höpfinger" Date="2024-09-17">
 	</VersionInfo>

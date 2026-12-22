@@ -2,6 +2,8 @@
 <SubAppType Name="INI_IN_AND_STORE_AR2_TO_REAL" Comment="INI Laden und Speichern (wie INI_IN_AND_STORE_AR2), zusaetzlich per AR_R_TO_REAL&#10;auf einen plain-REAL-OutputVar konvertiert - fuer InputVars auf Ziel-FBs, die&#10;einen echten REAL-Parameter statt eines AR-Adapter-Sockets erwarten (z.B.&#10;CTRL_PID_AR.KP/TN/TV).">
 	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
 	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.1" Author="Franz Höpfinger" Date="2026-12-20" Remarks="Blöcke in die Reihenfolge nach XSD gebracht (Interface: Events vor Variablen; Netzwerk: Event-, Data-, AdapterConnections), keine funktionale Änderung">
+	</VersionInfo>
 	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-09-15" Remarks="initial implementation - aus Aufnahme_Automatik.SUB herausgeloest (dort 3x identisch fuer KP/TN/TV verdrahtet: INI_IN_AND_STORE_AR2 + AR_R_TO_REAL). INI_IN_AND_STORE_AR2.VALUEO (AR) -&gt; AR_R_TO_REAL.AR_IN -&gt; VALUE (REAL-OutputVar).">
 	</VersionInfo>
 	<CompilerInfo packageName="MyLib::sys">
@@ -35,6 +37,11 @@
 		</SubApp>
 		<FB Name="AR_R_TO_REAL_1" Type="adapter::conversion::unidirectional::AR_R_TO_REAL" x="2000" y="0">
 		</FB>
+		<EventConnections>
+			<Connection Source="AR_R_TO_REAL_1.CNF" Destination="CNF" dx1="1400"/>
+			<Connection Source="INIT" Destination="INI.INIT"/>
+			<Connection Source="INI.INITO" Destination="INITO"/>
+		</EventConnections>
 		<DataConnections>
 			<Connection Source="KEY" Destination="INI.KEY" dx1="1400">
 				<Attribute Name="Visible" Value="false"/>
@@ -51,11 +58,6 @@
 			<Connection Source="QI" Destination="INI.QI"/>
 			<Connection Source="INI.QO" Destination="QO"/>
 		</DataConnections>
-		<EventConnections>
-			<Connection Source="AR_R_TO_REAL_1.CNF" Destination="CNF" dx1="1400"/>
-			<Connection Source="INIT" Destination="INI.INIT"/>
-			<Connection Source="INI.INITO" Destination="INITO"/>
-		</EventConnections>
 		<AdapterConnections>
 			<Connection Source="INI.VALUEO" Destination="AR_R_TO_REAL_1.AR_IN" dx1="600"/>
 		</AdapterConnections>

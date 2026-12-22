@@ -2,7 +2,7 @@
 <Function Name="RND" Comment="this function rounds a real to n significant digits (not digits behind the comma).">
 	<Identification Standard="61499-1">
 	</Identification>
-	<VersionInfo Version="1.0" Author="Franz Höpfinger" Date="2026-09-17" Remarks="Portiert aus OSCAT_basic RND.TcPOU - EXPT(10.0, ...) mit Begrenzung N (1..8), Exponenten-LIMIT (-37..8) und Bereichspruefung (ABS(X * M) &gt;= 2.147e9) schuetzt vor DINT-Ueberlauf und Division durch 0.">
+	<VersionInfo Version="1.0" Author="Franz Höpfinger" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-09-17" Remarks="Portiert aus OSCAT_basic RND.TcPOU - EXPT(10.0, ...) mit Begrenzung N (1..8), Exponenten-LIMIT (-37..8) und Bereichspruefung (ABS(X * M) &gt;= 2.147e9) schuetzt vor DINT-Ueberlauf und Division durch 0.">
 	</VersionInfo>
 	<CompilerInfo packageName="OSCAT::Basic::POUs::Mathematical">
 	</CompilerInfo>

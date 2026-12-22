@@ -2,7 +2,7 @@
 <FBType Name="FT_PT2" Comment="2nd grade filter with programmable times">
 	<Identification Standard="61499-1">
 	</Identification>
-	<VersionInfo Version="1.5" Author="Franz Höpfinger" Date="2025-12-21">
+	<VersionInfo Version="1.5" Author="Franz Höpfinger" Organization="Meisterschulen am Ostbahnhof, München" Date="2025-12-21">
 	</VersionInfo>
 	<CompilerInfo packageName="OSCAT::Basic::POUs::Engineering::Control">
 		<Import declaration="OSCAT::Basic::POUs::conversion::TIME_TO_REAL"/>

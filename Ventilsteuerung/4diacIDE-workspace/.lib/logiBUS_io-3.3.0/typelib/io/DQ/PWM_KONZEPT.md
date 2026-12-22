@@ -420,7 +420,7 @@ Vorschlag: **Aufteilung nach Aufgabe**
 | SDM | Logik-LEDs, Analogausgang mit RC | zusätzliche 8 Kanäle |
 
 - **Servo auf MCPWM (entschieden, Franz 2026-11-05):** `logiBUS_QW_SERVO`/`QWA_SERVO` bekommen `FREQ` (Default 50 Hz) sowie `PULSE_MIN` und
-  `PULSE_MAX` (TIME oder µs, Default 1000/2000 µs). Der Wert bleibt 0..0xFAFF (oder Winkel, offen). Servos an einer
+  `PULSE_MAX` (TIME oder µs, Default damals 1000/2000 µs, seit 2026-12-21 500/2500 µs, siehe unten). Der Wert bleibt 0..0xFAFF (oder Winkel, offen). Servos an einer
   Gruppe mit gleicher Frequenz teilen einen Timer. Damit belegt der Servo keinen LEDC-Timer mehr. Mit dem
   dynamischen Timer-Pool (Abschnitt 1) stehen alle 4 LEDC-Timer für PWM und LED zur Verfügung, je nachdem was das
   Programm nutzt: ohne LED-Blinken bis zu 4 verschiedene PWM-Frequenzen, mit LED-Blinken 3. Heute ist es genau 1
@@ -432,7 +432,7 @@ Vorschlag: **Aufteilung nach Aufgabe**
   heutigen Code. Viele Auto-Servos sind für die schnelle Wiederholrate moderner Auto-Empfänger ausgelegt. Der
   Standard für Flug- und Standard-Servos bleibt 50 Hz. Der heutige Code fährt 800..2180 µs, also über die 1100..1900 µs
   des Datenblatts hinaus (Anschlag möglich). Für dieses Servo also `FREQ = 250`, `PULSE_MIN = 1100`,
-  `PULSE_MAX = 1900`. Der Default 50 Hz / 1000..2000 µs gilt für Standard-Servos.
+  `PULSE_MAX = 1900`. Der Default ist 50 Hz / 500..2500 µs (270°-Servos, seit 2026-12-21). Standard-180°-Servos brauchen oft 1000..2000 µs.
 - **Frequenzausgang auf MCPWM** (entschieden 2026-11-06, Frage 3): eigener Timer je Ausgang, Frequenz zur Laufzeit ändern ohne
   andere Ausgänge zu stören.
 - **Motor** (Frage 13): Die BTM9010EP braucht nur einen PWM-Kanal auf dem `PWM`-Pin plus `INA`/`INB`/`SEL` als GPIOs
@@ -506,7 +506,7 @@ Sperre über die Board-Tabelle. Wo das Signal abgegriffen wird, verantwortet der
 
 **Umsetzung Servo, SDM und Analogausgang (Stand 2026-11-06, gebaut und getestet noch nicht), logiBUS_io 3.3.0:**
 - Servo `logiBUS_QW_SERVO`/`QWA_SERVO` auf MCPWM: `FREQ` (UDINT, Default 50 Hz), `PULSE_MIN`/`PULSE_MAX` (TIME,
-  Default `T#1000us`/`T#2000us`), alle bei INIT. Timer 1 MHz, Vergleichswert = Pulsbreite in µs, neuer Wert am
+  Default `T#500us`/`T#2500us`, seit 2026-12-21; vorher `T#1000us`/`T#2000us`), alle bei INIT. Timer 1 MHz, Vergleichswert = Pulsbreite in µs, neuer Wert am
   Periodenende. `MCPWMServoPool`: Servos mit gleicher `FREQ` in einer Gruppe teilen einen Timer, je zwei einen
   Operator (6 je Gruppe). Werte über 0xFAFF lassen den letzten Puls stehen. Der Servo belegt kein LEDC mehr.
   **Verhaltensänderung:** bisher fest 250 Hz und 800..2180 µs. Für das Conrad-Servo (Blue Bird BMS-L530MG)
@@ -584,7 +584,8 @@ Stand 2026-11-06.
 21. ~~Frequenzausgang, Namen und Bereich~~ – entschieden: Eingang und Socket heißen `FREQ`; `FREQ` außerhalb
     `FMIN`..`FMAX` wird begrenzt und in `STATUS` gemeldet, `FREQ = 0` ist aus.
 22. ~~Servo, Typ der Pulsbreite~~ – entschieden: `PULSE_MIN`/`PULSE_MAX` als TIME.
-23. ~~Servo, Defaults~~ – entschieden: 50 Hz, 1000..2000 µs (Standard-Servos); das Conrad-Servo braucht 250 Hz,
+23. ~~Servo, Defaults~~ – entschieden: 50 Hz, 1000..2000 µs (Standard-Servos); seit 2026-12-21 500..2500 µs
+    (270°-Servos, Standard-180°-Servos brauchen oft 1000..2000 µs); das Conrad-Servo braucht 250 Hz,
     1100..1900 µs.
 24. ~~SDM, Rampe~~ – entschieden: erst ohne Rampe (nur Sprung), `RAMP`/`RAMPO` später nachrüstbar.
 25. ~~Analogausgang, Einheit~~ – entschieden: mV. Als WORD, weil der Baustein `QW_AO` heißt und am Adapter AW hängt.

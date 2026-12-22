@@ -2,11 +2,11 @@
 <FBType Name="AUI_CTU" Comment="Event driven up counter (Adapter Version) - On Change Triggering">
 	<Identification Standard="61499-1 Annex 2" Description="Copyright (c) 2017 fortiss GmbH, HR Agrartechnik GmbH&#10; &#10;This program and the accompanying materials are made&#10;available under the terms of the Eclipse Public License 2.0&#10;which is available at https://www.eclipse.org/legal/epl-2.0/&#10;&#10;SPDX-License-Identifier: EPL-2.0">
 	</Identification>
-	<VersionInfo Version="3.2" Author="Franz Höpfinger" Date="2026-04-19" Remarks="Made Q event triggering on-change only via internal state tracking">
+	<VersionInfo Version="3.2" Author="Franz Höpfinger" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-04-19" Remarks="Made Q event triggering on-change only via internal state tracking">
 	</VersionInfo>
-	<VersionInfo Version="3.1" Author="Franz Höpfinger" Date="2026-04-19" Remarks="Added status event for Q adapter and PV update logic">
+	<VersionInfo Version="3.1" Author="Franz Höpfinger" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-04-19" Remarks="Added status event for Q adapter and PV update logic">
 	</VersionInfo>
-	<VersionInfo Version="3.0" Author="Patrick Aigner" Date="2025-04-14" Remarks="changed package">
+	<VersionInfo Version="3.0" Author="Patrick Aigner" Organization="Eclipse Foundation" Date="2025-04-14" Remarks="changed package">
 	</VersionInfo>
 	<VersionInfo Organization="fortiss GmbH" Version="1.0" Author="Alois Zoitl" Date="2017-09-21" Remarks="initial API and implementation and/or initial documentation">
 	</VersionInfo>

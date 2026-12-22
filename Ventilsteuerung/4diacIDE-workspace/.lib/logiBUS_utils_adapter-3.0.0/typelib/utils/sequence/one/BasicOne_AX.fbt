@@ -2,7 +2,7 @@
 <FBType Name="BasicOne_AX" Comment="Based on 4diac-Template for a Basic Function Block Type">
 	<Identification Standard="61499-2">
 	</Identification>
-	<VersionInfo Version="1.0" Author="franz" Date="2026-05-05">
+	<VersionInfo Version="1.0" Author="franz" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-05-05">
 	</VersionInfo>
 	<CompilerInfo packageName="logiBUS::utils::sequence::one">
 	</CompilerInfo>

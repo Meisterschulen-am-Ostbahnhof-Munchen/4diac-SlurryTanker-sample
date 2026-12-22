@@ -2,7 +2,7 @@
 <FBType Name="FT_DERIV" Comment="Calculate derivative over signal 'in' with Factor 'K'">
 	<Identification Standard="61499-1">
 	</Identification>
-	<VersionInfo Version="1.1" Author="CodingAssistant" Date="2025-12-21">
+	<VersionInfo Version="1.1" Author="CodingAssistant" Organization="Meisterschulen am Ostbahnhof, München" Date="2025-12-21">
 	</VersionInfo>
 	<CompilerInfo packageName="OSCAT::Basic::POUs::Engineering::Control">
 		<Import declaration="OSCAT::Basic::POUs::Engineering::measurements::T_PLC_US"/>

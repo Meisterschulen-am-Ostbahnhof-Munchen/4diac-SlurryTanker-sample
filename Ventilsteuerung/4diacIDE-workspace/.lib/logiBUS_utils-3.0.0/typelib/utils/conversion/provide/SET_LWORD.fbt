@@ -2,7 +2,7 @@
 <FBType Name="SET_LWORD" Comment="Writes a LWORD value from an Input to an InOut variable">
 	<Identification Standard="61499-1">
 	</Identification>
-	<VersionInfo Version="1.0" Author="Gemini CLI" Date="2026-05-07" Remarks="Initial version">
+	<VersionInfo Version="1.0" Author="Gemini CLI" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-05-07" Remarks="Initial version">
 	</VersionInfo>
 	<CompilerInfo packageName="logiBUS::utils::conversion::provide">
 	</CompilerInfo>

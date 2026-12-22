@@ -356,14 +356,19 @@ TYPE_NAME_TO_LIB = {
     "StringValue_IS": "isobus_UT_io",
     "StringValue_IWS": "isobus_UT_io",
     "Attribute_IDA": "isobus_UT_io_adapter",
+    "Aux_IEA": "isobus_UT_io_adapter",
     "Aux_IXA": "isobus_UT_io_adapter",
+    "Aux_QDA": "isobus_UT_io_adapter",
     "Aux_QXA": "isobus_UT_io_adapter",
+    "Aux_Val1_IWA": "isobus_UT_io_adapter",
+    "Aux_Val1_QWA": "isobus_UT_io_adapter",
+    "Aux_Val2_IWA": "isobus_UT_io_adapter",
     "Button_IXA": "isobus_UT_io_adapter",
     "NumericValue_IDA": "isobus_UT_io_adapter",
     "NumericValue_PHYSA": "isobus_UT_io_adapter",
     "Softkey_IXA": "isobus_UT_io_adapter",
-    "StringValue_AIS": "isobus_UT_io_adapter",
-    "StringValue_AIWS": "isobus_UT_io_adapter",
+    "StringValue_ISA": "isobus_UT_io_adapter",
+    "StringValue_IWSA": "isobus_UT_io_adapter",
     "BargraphSplitFS": "isobus_signalprocessing",
     "PositionMarkerFS": "isobus_signalprocessing",
     "ReportScrollOffset": "isobus_signalprocessing",
@@ -471,6 +476,20 @@ TYPE_NAME_TO_LIB = {
     "SEC_SWITCH_LR_QUARTER_LWORD": "logiBUS_sections_quarter",
     "SEC_MASK_QUARTER_CMD": "logiBUS_sections_quarter",
     "SEC_MASK_QUARTER_ACT": "logiBUS_sections_quarter",
+    # powerlink: Typen ohne Paket (Wurzel-Namensraum), deshalb je Typname
+    "POWERLINK_MN": "powerlink",
+    "X20AI2622": "powerlink",
+    "X20AI4622": "powerlink",
+    "X20AO4622": "powerlink",
+    "X20AT2402": "powerlink",
+    "X20AT4222": "powerlink",
+    "X20DI4653": "powerlink",
+    "X20DI9371": "powerlink",
+    "X20DI9372": "powerlink",
+    "X20DO4623": "powerlink",
+    "X20DO4649": "powerlink",
+    "X20DO9321": "powerlink",
+    "X20DO9322": "powerlink",
 }
 
 # Lib-Version, die aktuell als ELF gebaut/erwartet wird. 1:1 aus
@@ -534,6 +553,7 @@ LIB_VERSIONS = {
     "logiBUS_utils_adapter": "3.0.0",
     "logiBUS_version": "3.0.0",
     "net_adapter": "3.0.0",
+    "powerlink": "3.0.0",
     "quarter": "3.0.0",
     "reconfiguration": "3.0.0",
     "rtevents": "3.0.0",
@@ -600,6 +620,7 @@ LIB_DIR_NAME = {
     "logiBUS_utils_adapter": "logiBUS_utils_adapter-3.0.0",
     "logiBUS_version": "logiBUS_version-3.0.0",
     "net_adapter": "net_adapter-3.0.0",
+    "powerlink": "powerlink-3.0.0",
     "quarter": "quarter-3.0.0",
     "reconfiguration": "reconfiguration-3.0.0",
     "rtevents": "rtevents-3.0.0",
@@ -618,6 +639,8 @@ ELF_DIR = "elf-libs"
 # war hier noch faelschlich 16 (laut Quelle veralteter Wert, vor Commit 554f77b75).
 MAX_LIBS = 64
 MAX_LIBS_PLUS_FILES = 64
+# Dateinamen in files[] muessen kuerzer als 48 Zeichen sein (Loader, safe_name)
+MAX_FILE_NAME = 48
 MAX_REQ = 8
 MAX_MANIFEST_BYTES = 65536
 
@@ -866,6 +889,12 @@ def build_libs_manifest(arch: str, files: list[Path], out_path: Path, libs: list
     file_json_entries = []
     for f in files:
         fname = f.name
+        # Gleiche Regel wie safe_name() im Loader: ein ungueltiger files[]-
+        # Eintrag macht das ganze Manifest ungueltig, dann laedt der Knoten
+        # KEINE ELF-Libs. Deshalb hier vorher abbrechen.
+        if not fname or len(fname) >= MAX_FILE_NAME or "/" in fname or "\\" in fname or fname in (".", ".."):
+            print(f"  WARNUNG: Dateiname '{fname}' fuer files[] ungueltig (max. {MAX_FILE_NAME - 1} Zeichen, ohne Pfad) - uebersprungen.")
+            return ManifestResult(False)
         size = f.stat().st_size
         sha = sha256_of(f)
         canon_lines.append(f"{fname}:{sha}")

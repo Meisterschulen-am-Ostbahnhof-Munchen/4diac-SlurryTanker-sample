@@ -2,7 +2,7 @@
 <FBType Name="CALIBRATE" Comment="Two-point calibration (offset &amp; scale) of an analog input with BOOL-triggered&#10;calibration.">
 	<Identification Standard="61499-1" Description="&#9;version 1.3&#9;11. mar. 2009&#10;&#9;programmer &#9;hugo&#10;&#9;tested BY&#9;&#9;hans&#10;&#10;">
 	</Identification>
-	<VersionInfo Version="2.0" Author="Meisterschulen am Ostbahnhof" Date="2026-06-01">
+	<VersionInfo Version="2.0" Author="Meisterschulen am Ostbahnhof" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-06-01">
 	</VersionInfo>
 	<CompilerInfo packageName="OSCAT::Basic::POUs::Engineering::measurements">
 	</CompilerInfo>

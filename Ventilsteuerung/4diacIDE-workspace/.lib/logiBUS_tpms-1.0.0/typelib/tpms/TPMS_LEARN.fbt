@@ -2,7 +2,7 @@
 <FBType Name="TPMS_LEARN" Comment="Teach-in of BLE tire pressure sensors">
 	<Identification Standard="61499-2" Description="Copyright (c) 2026 HR Agrartechnik GmbH&#10;&#10;This program and the accompanying materials are made available under the terms of the Eclipse Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0/&#10;&#10;SPDX-License-Identifier: EPL-2.0&#10;&#10;Event source. REQ starts the teach-in for Seconds (max 600, 0 stops): BLE scans without the filter of the registered sensors, then the filter is set again by itself.&#10;IND when a sensor is seen that is not registered and when the teach-in ends, with Count and the newest sensor. GET reads sensor number Index and answers with CNF.&#10;Sensors whose label starts with 1..4 (Clover) and Sysgration sensors need no teach-in (the address follows from the label); the teach-in finds labels that are unreadable or Clover sensors of other positions.&#10;Needs the license FEATURE_BLE_TPMS and BLE switched on. Up to 16 unknown sensors are kept (the oldest is dropped).&#10;Boards without BLE (P4): QO = FALSE, STATUS 'no BLE on this board'.">
 	</Identification>
-	<VersionInfo Version="1.0" Author="Franz Höpfinger" Date="2026-11-29" Remarks="initial API and implementation and/or initial documentation">
+	<VersionInfo Version="1.0" Author="Franz Höpfinger" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-11-29" Remarks="initial API and implementation and/or initial documentation">
 	</VersionInfo>
 	<CompilerInfo packageName="logiBUS::tpms">
 	</CompilerInfo>

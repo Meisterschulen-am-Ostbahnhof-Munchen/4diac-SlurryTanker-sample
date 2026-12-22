@@ -2,7 +2,7 @@
 <FBType Name="BYPASS_AX_BOOL" Comment="Bypass FB">
 	<Identification Standard="61499-2">
 	</Identification>
-	<VersionInfo Version="1.0" Author="franz" Date="2026-05-07">
+	<VersionInfo Version="1.0" Author="franz" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-05-07">
 	</VersionInfo>
 	<CompilerInfo packageName="logiBUS::signalprocessing::bypass">
 	</CompilerInfo>

@@ -2,7 +2,7 @@
 <Function Name="D_TRUNC" Comment="d_trunc truncates a real to a dint 1.5 will be 1 and -1.5 will be -1">
 	<Identification Standard="61499-1">
 	</Identification>
-	<VersionInfo Version="1.0" Author="Franz Höpfinger" Date="2025-12-21">
+	<VersionInfo Version="1.0" Author="Franz Höpfinger" Organization="Meisterschulen am Ostbahnhof, München" Date="2025-12-21">
 	</VersionInfo>
 	<CompilerInfo packageName="OSCAT::Basic::POUs::Mathematical">
 	</CompilerInfo>

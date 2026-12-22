@@ -2,7 +2,7 @@
 <FBType Name="FsInfo" Comment="Query the properties of the file server and the status of a volume">
 	<Identification Standard="61499-2" Description="Uses iso_FscGetServerProperties(), iso_FscGetVolumeStatus() and iso_FscGetCurrentDirectory() of the CCI ISOBUS driver (ISO 11783-13). \n&#10;The space is the one of the volume of the current directory. u8VolumeStatus is 255 if the server has no volume status (e.g. version 3). \n&#10;Client is NmDestin.s16OwnCfHnd, file server is NmDestin.s16Handle (e.g. found with NmGetCfInfo, NAME function 61). \n&#10;The FB opens its own io channel to the server and closes it at the end. One job at a time: REQ during a job gives ERR with s16Status E_BUSY. \n&#10;Every REQ ends with exactly one CNF or ERR.">
 	</Identification>
-	<VersionInfo Version="1.0" Author="Franz Höpfinger" Date="2026-11-26" Remarks="initial API and implementation and/or initial documentation">
+	<VersionInfo Version="1.0" Author="Franz Höpfinger" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-11-26" Remarks="initial API and implementation and/or initial documentation">
 	</VersionInfo>
 	<CompilerInfo packageName="isobus::fs">
 		<Import declaration="isobus::pgn::ISONETEVENT_T"/>

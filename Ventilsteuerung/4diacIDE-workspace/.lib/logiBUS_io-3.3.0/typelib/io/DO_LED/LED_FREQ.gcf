@@ -2,7 +2,7 @@
 <GlobalConstants Name="LED_FREQ" Comment="Global constants">
 	<Identification Standard="61499-1">
 	</Identification>
-	<VersionInfo Version="1.0" Author="Franz Höpfinger" Date="2025-07-30">
+	<VersionInfo Version="1.0" Author="Franz Höpfinger" Organization="Meisterschulen am Ostbahnhof, München" Date="2025-07-30">
 	</VersionInfo>
 	<CompilerInfo packageName="logiBUS::io::DO_LED">
 	</CompilerInfo>
