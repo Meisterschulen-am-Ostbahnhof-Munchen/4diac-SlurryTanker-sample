@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <projectDescription>
-	<name>MyLib_OPC-1.0.0</name>
+	<name>isobus_tc_dvc-1.0.0</name>
 	<comment></comment>
 	<projects>
 	</projects>
@@ -42,9 +42,19 @@
 			<locationURI>WORKSPACE_LOC/.lib/core-3.0.0/typelib</locationURI>
 		</link>
 		<link>
+			<name>External Libraries/isobus_pgn</name>
+			<type>2</type>
+			<locationURI>WORKSPACE_LOC/.lib/isobus_pgn-3.0.0/typelib</locationURI>
+		</link>
+		<link>
 			<name>External Libraries/core/MANIFEST.MF</name>
 			<type>1</type>
 			<locationURI>WORKSPACE_LOC/.lib/core-3.0.0/MANIFEST.MF</locationURI>
+		</link>
+		<link>
+			<name>External Libraries/isobus_pgn/MANIFEST.MF</name>
+			<type>1</type>
+			<locationURI>WORKSPACE_LOC/.lib/isobus_pgn-3.0.0/MANIFEST.MF</locationURI>
 		</link>
 	</linkedResources>
 </projectDescription>

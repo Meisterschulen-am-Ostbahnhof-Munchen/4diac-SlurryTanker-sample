@@ -2,7 +2,7 @@
 <FBType Name="E_CALIBRATE" Comment="Event-driven two-point calibration (offset &amp; scale) of an analog input.">
 	<Identification Standard="61499-1">
 	</Identification>
-	<VersionInfo Version="2.0" Author="Meisterschulen am Ostbahnhof" Date="2026-06-01">
+	<VersionInfo Version="2.0" Author="Meisterschulen am Ostbahnhof" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-06-01">
 	</VersionInfo>
 	<CompilerInfo packageName="OSCAT::Basic::POUs::Engineering::measurements">
 	</CompilerInfo>

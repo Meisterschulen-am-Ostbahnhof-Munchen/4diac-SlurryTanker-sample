@@ -2,7 +2,7 @@
 <FBType Name="CTIS_LINK_SPLIT" Comment="Splits the adapter CTIS_LINK into plain events and data">
 	<Identification Standard="61499-2" Description="Copyright (c) 2026 HR Agrartechnik GmbH&#10;&#10;This program and the accompanying materials are made available under the terms of the Eclipse Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0/&#10;&#10;SPDX-License-Identifier: EPL-2.0&#10;&#10;Socket for the plug of CTIS_LINK. Every adapter event and every adapter variable is led out as a plain pin, so the application can wire it directly.&#10;SET (own state), CMD (command to the partners), PEER (both partners, fixed slots 1/2), RCMD (accepted command of a partner).&#10;The compressor unit CompCon (Compressor Control) is a partner with DevClassN = 13; its CompressorN, PumpUpN etc. come like those of every CTIS node.">
 	</Identification>
-	<VersionInfo Version="1.0" Author="Franz Höpfinger" Date="2026-11-30" Remarks="initial API and implementation and/or initial documentation">
+	<VersionInfo Version="1.0" Author="Franz Höpfinger" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-11-30" Remarks="initial API and implementation and/or initial documentation">
 	</VersionInfo>
 	<CompilerInfo packageName="logiBUS::ctis">
 	</CompilerInfo>

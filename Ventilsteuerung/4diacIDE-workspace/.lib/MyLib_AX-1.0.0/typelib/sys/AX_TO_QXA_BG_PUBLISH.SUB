@@ -2,6 +2,8 @@
 <SubAppType Name="AX_TO_QXA_BG_PUBLISH" Comment="Treibt aus einem bereits fertigen AX-Zustand (z.B. per OR mehrerer Quellen&#10;zusammengefuehrt - gestaffeltes Gruppensignal, Einzel-Toggle,&#10;IO-Diag-Testbutton) 1 physischen Ausgang + Hintergrundfarbe (SoftKey+AUX) +&#10;lokalen State-Publish (Web-Client/OPC-Dashboard). Gegenstueck zu&#10;MyLib::sys::AX_SoftkeyToggle_RS_TO_QXA_BG (das den Toggle/Reset noch selbst&#10;erzeugt) - hier liegt der AX-Zustand bereits fertig vor und muss nur noch auf&#10;Ausgang+Hintergrund+Publish verteilt werden.">
 	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
 	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.3" Author="Franz Höpfinger" Date="2026-12-20" Remarks="Blöcke in die Reihenfolge nach XSD gebracht (Interface: Events vor Variablen; Netzwerk: Event-, Data-, AdapterConnections), keine funktionale Änderung">
+	</VersionInfo>
 	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.2" Author="Franz Höpfinger" Date="2026-10-13" Remarks="Neuer SubAppEventOutput INITO (Type EInit), durchgereicht von DigitalOutput.INITO - analog ILOCK_SWITCH_2_QXA_OPC v1.3, fuer die Option-Lib-Migration Igel/Elevator Klassisch (echtes INIT_CNF statt T#15s-Delay-Raten).">
 	</VersionInfo>
 	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.1" Author="Franz Höpfinger" Date="2026-10-12" Remarks="Neuer InputVar QI (BOOL) + SubAppEventInput INIT (Type EInit), durchgereicht an DigitalOutput.QI/.INIT statt hartem TRUE/Auto-Verteilung - QI-Gate Igel/Elevator Klassisch-vs-PVEA (gemeinsame Q5/Q7-Pins), 'Init wie bei Tecu'. Blast radius: 3 Instanzen, alle in Baender_EinAus.SUB (ueber AX_TO_QXA_BG_PUBLISH_SWITCHPIC) - bekommen alle ein explizites INIT statt Auto-Verteilung, unveraendertes Boot-Verhalten fuer Querband (sofort), neue Delay-Option fuer Igel/Elevator.">
@@ -43,6 +45,13 @@
 		</FB>
 		<FB Name="AND_QO" Type="iec61131::booleanOperators::AND_BOOL_3" x="1700" y="2700">
 		</FB>
+		<EventConnections>
+			<Connection Source="INIT" Destination="DigitalOutput.INIT" dx1="600"/>
+			<Connection Source="DigitalOutput.INITO" Destination="GreenWhiteBackground_AX.INIT"/>
+			<Connection Source="GreenWhiteBackground_AX.INITO" Destination="PUBLISH_STATE.INIT"/>
+			<Connection Source="PUBLISH_STATE.INITO" Destination="INITO" dx2="80" dy="-420"/>
+			<Connection Source="PUBLISH_STATE.INITO" Destination="AND_QO.REQ"/>
+		</EventConnections>
 		<DataConnections>
 			<Connection Source="u16ObjId" Destination="GreenWhiteBackground_AX.u16ObjId" dx1="1400">
 				<Attribute Name="Visible" Value="false"/>
@@ -66,13 +75,6 @@
 			<Connection Source="PUBLISH_STATE.QO" Destination="AND_QO.IN3"/>
 			<Connection Source="AND_QO.OUT" Destination="QO"/>
 		</DataConnections>
-		<EventConnections>
-			<Connection Source="INIT" Destination="DigitalOutput.INIT" dx1="600"/>
-			<Connection Source="DigitalOutput.INITO" Destination="GreenWhiteBackground_AX.INIT"/>
-			<Connection Source="GreenWhiteBackground_AX.INITO" Destination="PUBLISH_STATE.INIT"/>
-			<Connection Source="PUBLISH_STATE.INITO" Destination="INITO" dx2="80" dy="-420"/>
-			<Connection Source="PUBLISH_STATE.INITO" Destination="AND_QO.REQ"/>
-		</EventConnections>
 		<AdapterConnections>
 			<Connection Source="IN" Destination="AX_SPLIT_3.IN" dx1="600"/>
 			<Connection Source="AX_SPLIT_3.OUT1" Destination="DigitalOutput.OUT" dx1="600"/>

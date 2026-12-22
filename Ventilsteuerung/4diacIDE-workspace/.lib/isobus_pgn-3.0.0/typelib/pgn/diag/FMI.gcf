@@ -2,7 +2,7 @@
 <GlobalConstants Name="FMI" Comment="Failure Mode Identifiers (FMI) for DTCs, ISO 11783-12 / SAE J1939-73">
 	<Identification Standard="61499-1">
 	</Identification>
-	<VersionInfo Version="1.0" Author="Franz Höpfinger" Date="2026-11-17">
+	<VersionInfo Version="1.0" Author="Franz Höpfinger" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-11-17">
 	</VersionInfo>
 	<CompilerInfo packageName="isobus::pgn::diag">
 	</CompilerInfo>

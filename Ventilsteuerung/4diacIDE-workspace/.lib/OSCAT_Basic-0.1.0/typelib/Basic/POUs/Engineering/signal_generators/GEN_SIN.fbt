@@ -2,7 +2,7 @@
 <FBType Name="GEN_SIN" Comment="this signal generator generates a sine wave output">
 	<Identification Standard="61499-1" Description="version 1.6&#9;11. mar. 2009&#10;programmer &#9;oscat&#10;tested BY&#9;oscat&#10;&#10;this signal generator generates a sine wave output. The sine wave signal is defined by period time (PT), &#10;amplitude (AM), offset (OS) and a specific delay for the output signal (DL).&#10;The Output waveform will have its max peak at AM/2 + OS and its minimum peak at -AM/2 + OS. &#10;The delay input can delay a signal up to PT, this can be useful to synchronize different generators &#10;and generate interleaving signals. A Cos wave can be generated accordingly.&#10;in addition to a analog output Out there is a second boolean output Q with the corresponding binary signal.">
 	</Identification>
-	<VersionInfo Version="1.0" Author="Franz Höpfinger" Date="2025-12-21" Remarks="initial API and implementation and/or initial documentation">
+	<VersionInfo Version="1.0" Author="Franz Höpfinger" Organization="Meisterschulen am Ostbahnhof, München" Date="2025-12-21" Remarks="initial API and implementation and/or initial documentation">
 	</VersionInfo>
 	<CompilerInfo packageName="OSCAT::Basic::POUs::Engineering::signal_generators">
 		<Import declaration="OSCAT::Basic::Globals::Constants::MATH"/>

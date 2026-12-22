@@ -2,6 +2,8 @@
 <SubAppType Name="AX_TO_QXA_BG_PUBLISH_SWITCHPIC_OPT" Comment="Wie AX_TO_QXA_BG_PUBLISH_SWITCHPIC, aber mit 2 AOption-Sockets:&#10;AOption_Output schaltet nur den physischen Ausgang, AOption_Anzeige&#10;Hintergrund+Publish+ObjectPointer. INIT_CNF je echt zurueck.">
 	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
 	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.1" Author="Franz Höpfinger" Date="2026-12-20" Remarks="Blöcke in die Reihenfolge nach XSD gebracht (Interface: Events vor Variablen; Netzwerk: Event-, Data-, AdapterConnections), keine funktionale Änderung">
+	</VersionInfo>
 	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-10-16" Remarks="Kopie von AX_TO_QXA_BG_PUBLISH_SWITCHPIC v1.2 (Franz: 'Die Lib Typen KOPIEREN und die Kopie aendern') - statt QI/INIT 2 AOption-Sockets: AOption_Output (nur physischer Ausgang) und AOption_Anzeige (Hintergrund/Publish/ObjPtr). Grund: bei Igel/Elevator=PVEA blieben SoftKey-Hintergrund, ObjectPointer und State-Publish tot.">
 	</VersionInfo>
 	<CompilerInfo packageName="MyLib::sys">
@@ -42,6 +44,14 @@
 		</SubApp>
 		<FB Name="AND_QO" Type="iec61131::booleanOperators::AND_BOOL_2" x="1700" y="1600">
 		</FB>
+		<EventConnections>
+			<Connection Source="AOption_X_TO_EVENT_Anzeige.INIT_REQ" Destination="Publish.INIT"/>
+			<Connection Source="Publish.INITO" Destination="ObjPtr.INIT"/>
+			<Connection Source="ObjPtr.INITO" Destination="AND_QO.REQ"/>
+			<Connection Source="ObjPtr.INITO" Destination="AOption_X_TO_EVENT_Anzeige.INIT_CNF"/>
+			<Connection Source="AOption_X_TO_EVENT_Output.INIT_REQ" Destination="Publish.INIT_Output"/>
+			<Connection Source="Publish.INITO_Output" Destination="AOption_X_TO_EVENT_Output.INIT_CNF"/>
+		</EventConnections>
 		<DataConnections>
 			<Connection Source="u16ObjId" Destination="Publish.u16ObjId" dx1="1400">
 				<Attribute Name="Visible" Value="false"/>
@@ -69,14 +79,6 @@
 			<Connection Source="AND_QO.OUT" Destination="QO"/>
 			<Connection Source="Publish.QO_Output" Destination="QO_Output"/>
 		</DataConnections>
-		<EventConnections>
-			<Connection Source="AOption_X_TO_EVENT_Anzeige.INIT_REQ" Destination="Publish.INIT"/>
-			<Connection Source="Publish.INITO" Destination="ObjPtr.INIT"/>
-			<Connection Source="ObjPtr.INITO" Destination="AND_QO.REQ"/>
-			<Connection Source="ObjPtr.INITO" Destination="AOption_X_TO_EVENT_Anzeige.INIT_CNF"/>
-			<Connection Source="AOption_X_TO_EVENT_Output.INIT_REQ" Destination="Publish.INIT_Output"/>
-			<Connection Source="Publish.INITO_Output" Destination="AOption_X_TO_EVENT_Output.INIT_CNF"/>
-		</EventConnections>
 		<AdapterConnections>
 			<Connection Source="IN" Destination="AX_SPLIT_2.IN" dx1="600"/>
 			<Connection Source="AX_SPLIT_2.OUT1" Destination="Publish.IN" dx1="600"/>

@@ -2,6 +2,8 @@
 <FBType Name="CTRL_PID_AR" Comment="AR-Adapter-Wrapper um OSCAT CTRL_PID - bruckt zwischen adapter und OSCAT&#10;PID-Regler. Istwert, Sollwert, Hand-Umschaltung, Handwert, Reglerparameter&#10;UND Rauschunterdrueckung/Offset/Grenzwerte vollstaendig als Adapter-Sockets -&#10;kein explizites REQ mehr noetig.">
 	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
 	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.5" Author="Franz Höpfinger" Date="2026-12-20" Remarks="Leeres EventOutputs entfernt (XSD verlangt mindestens ein Event), keine funktionale Änderung">
+	</VersionInfo>
 	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.4" Author="Franz Höpfinger" Date="2026-10-03" Remarks="Franz: 'die Eingaenge sollen identisch sortiert sein wie bei dem enthaltenen FB' - Sockets (inkl. EventConnections/DataConnections/Dokumentation) auf die Reihenfolge von CTRL_PID.InputVars umsortiert: AR_ACT, SET, SUP, OFS, M_I, AX_MAN, KP, TN, TV, LL, LH (vorher: AR_ACT, SET, AX_MAN, M_I, KP, TN, TV, SUP, OFS, LL, LH - SUP/OFS/LL/LH waren beim v1.3-Umbau einfach hinten angehaengt worden). Rein kosmetisch/strukturell, keine funktionale Aenderung.">
 	</VersionInfo>
 	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.3" Author="Franz Höpfinger" Date="2026-10-03" Remarks="Franz: 'SUP, OFS, LL, LH muessen auch AR Adapter werden, wie KP und TN. REQ faellt dann weg, RST bleibt. CNF entfaellt auch.' - SUP/OFS/LL/LH von InputVars (REAL, With-gebunden an REQ) auf AR-Adapter-Sockets umgestellt (gleiches Muster wie KP/TN/TV/M_I: *.E1 loest CTRL_PID.REQ aus, *.D1 liefert den Wert). Explizites REQ-EventInput (inkl. With-Bindungen) und CNF-EventOutput komplett entfernt - CTRL_PID.CNF->E_D_FF_ANY.CLK bleibt intern bestehen (fuer das Latch von Y/DIFF/LIM), nur der externe CNF-Durchgriff entfaellt. RST unveraendert.">
@@ -19,8 +21,6 @@
 			<Event Name="RST" Type="Event" Comment="Reset des Integrators (durchgereicht an CTRL_PID.RST)">
 			</Event>
 		</EventInputs>
-		<EventOutputs>
-		</EventOutputs>
 		<Plugs>
 			<AdapterDeclaration Name="AR_Y" Type="adapter::types::unidirectional::AR" Comment="Stellwert (REAL)" x="5300" y="200"/>
 			<AdapterDeclaration Name="AR_DIFF" Type="adapter::types::unidirectional::AR" Comment="Regelabweichung / Differenz (REAL)" x="5100" y="700"/>

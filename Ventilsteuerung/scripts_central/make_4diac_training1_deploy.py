@@ -103,6 +103,17 @@ def http_remote_sha256_listing(ip: str, timeout: float = 10) -> Optional[dict[st
 
 
 FBOOT_SUFFIX = ".fboot"
+# DVC-Dateien (ISOBUS Device Description) eines Knotens stehen immer in
+# files[] des Libs-Manifests, damit die Hash-Anzeige im Web-File-Server
+# zeigt, ob die DVC zum Deploy passt (Franz, 2026-12-16, siehe
+# DVC_AUSWAHL.md). Liegt eine DVC in NODE_BASES, wird das Manifest deshalb
+# auch dann erzeugt, wenn das .fboot keine ELF-Libs braucht. libs[] bekommt
+# dann die Grundausstattung (PRELOAD_LIBS samt requires): der Loader nimmt
+# genau EIN *.libs.json, ein Manifest mit leerem libs[] wuerde die
+# Grundausstattung verdraengen (ELFMASTER, 2026-12-16). Ein ungueltiges
+# Manifest startet FORTE gar nicht - deshalb prueft build_libs_manifest()
+# die Dateinamen vorab.
+DVC_SUFFIX = ".dvc"
 _FBOOT_HREF_RE = re.compile(r'href="/([^"]*\.fboot)"')
 _MANIFEST_HREF_RE = re.compile(r'href="/([^"]*\.libs\.json)"')
 _ELF_LIBS_HREF_RE = re.compile(r'href="/elf-libs/([^"]*\.elf)"')
@@ -362,8 +373,11 @@ def main() -> int:
         required_libs: list[str] = (
             resolve_required_libs(planned_fboot) if ENABLE_ELF_LIBS and planned_fboot is not None else []
         )
+        has_dvc = any(b.lower().endswith(DVC_SUFFIX) for b in NODE_BASES.get(node, []))
+        need_manifest = bool(required_libs) or (ENABLE_ELF_LIBS and has_dvc)
+        manifest_libs: list[str] = required_libs or (preload_libs_with_requires() if need_manifest else [])
         arch: Optional[str] = None
-        if required_libs:
+        if need_manifest:
             arch = resolve_node_arch(ip)
             if not arch:
                 print(f"  FEHLER: Architektur/FORTE_ABI fuer {ip} nicht passend oder unbekannt - fuer diesen Knoten nichts hochgeladen.")
@@ -429,13 +443,15 @@ def main() -> int:
         # Upload oben ist davon unberuehrt.
         if node_ok and ENABLE_ELF_LIBS and node_fboot_file is not None:
             # arch und required_libs stehen seit der Pruefung vor dem Upload fest
-            # (arch nur gesetzt, wenn required_libs nicht leer ist)
+            # (arch nur gesetzt, wenn ein Manifest noetig ist: Libs oder DVC)
             manifest_name = f"{node_fboot_file.stem}.libs.json"
 
             with tempfile.TemporaryDirectory() as tmp_dir:
                 manifest_tmp = Path(tmp_dir) / "manifest.json"
-                if required_libs and arch:
-                    result = build_libs_manifest(arch, node_local_files, manifest_tmp, required_libs)
+                if need_manifest and arch:
+                    if not required_libs:
+                        print("  Keine ausgelagerten Libs noetig, Manifest wegen DVC mit der Grundausstattung als libs[] erzeugt.")
+                    result = build_libs_manifest(arch, node_local_files, manifest_tmp, manifest_libs)
                 else:
                     print("  Keine bekannten ausgelagerten Libs in diesem .fboot referenziert - kein Libs-Manifest noetig.")
                     result = ManifestResult(True)
@@ -462,7 +478,7 @@ def main() -> int:
                         node_ok = False
                     else:
                         for existing in _MANIFEST_HREF_RE.findall(listing):
-                            if existing != manifest_name or not required_libs:
+                            if existing != manifest_name or not need_manifest:
                                 print(f"  Entferne alten Lib-Kandidaten: {existing}")
                                 if not http_delete(ip, existing):
                                     print(f"  WARNUNG: Loeschen von {existing} fehlgeschlagen.")
@@ -492,7 +508,7 @@ def main() -> int:
                                     print(f"  WARNUNG: Loeschen von elf-libs/{existing} fehlgeschlagen.")
                                     node_ok = False
 
-                    if required_libs and node_ok:
+                    if need_manifest and node_ok:
                         elf_ok = True
                         for elf_path in result.elf_paths:
                             elf_name = elf_path.name

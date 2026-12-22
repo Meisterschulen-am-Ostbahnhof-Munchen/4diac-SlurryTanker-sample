@@ -8,7 +8,7 @@
 	</VersionInfo>
 	<VersionInfo Organization="HR Agrartechnik GmbH" Version="3.1" Author="Franz Höpfinger" Date="2026-09-17" Remarks="Neu (Franz: 'mach gleich noch einen AX_T_FF_SR.fbt GATE ohne die Verkettung'). Kopiert von AX_T_FF_SR, um GATE:AX-Socket + Zustand GATE_CLOSED erweitert - identisches Muster wie AX_T_FF_SR_SEQ_GATE, nur ohne CHAIN_IN/CHAIN_OUT, fuer Einsatzfaelle die nur die Gate-Sperre brauchen, keine Kettenverzoegerung.">
 	</VersionInfo>
-	<VersionInfo Version="3.0" Author="Patrick Aigner" Date="2025-04-14" Remarks="changed package">
+	<VersionInfo Version="3.0" Author="Patrick Aigner" Organization="Eclipse Foundation" Date="2025-04-14" Remarks="changed package">
 	</VersionInfo>
 	<VersionInfo Organization="HR Agrartechnik GmbH" Version="1.1" Author="Franz Höpfinger" Date="2024-08-27" Remarks="Copy E_SR and make this FB">
 	</VersionInfo>

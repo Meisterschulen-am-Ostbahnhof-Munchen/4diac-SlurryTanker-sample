@@ -2,7 +2,7 @@
 <SubAppType Name="F_PWM_RAW_TO_PERCENT" Comment="Fieldbus-Rohwert (DINT, 0-64255) in PWM-Sollwert-Anteil (REAL 0.0-1.0)&#10;umrechnen, Gegenstueck zu F_PWM_PERCENT_TO_RAW, fuer RampLimitFS.OUT">
 	<Identification Standard="61499-2">
 	</Identification>
-	<VersionInfo Version="1.0" Author="franz" Date="2026-08-28">
+	<VersionInfo Version="1.0" Author="franz" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-08-28">
 	</VersionInfo>
 	<CompilerInfo packageName="MyLib::sys">
 	</CompilerInfo>

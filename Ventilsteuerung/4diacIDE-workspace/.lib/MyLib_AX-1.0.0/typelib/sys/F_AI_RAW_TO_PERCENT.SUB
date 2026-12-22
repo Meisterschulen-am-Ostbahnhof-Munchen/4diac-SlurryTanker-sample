@@ -2,7 +2,7 @@
 <SubAppType Name="F_AI_RAW_TO_PERCENT" Comment="Analog-Rohwert (DWORD 0-4095, 12-bit ESP32-P4-ADC-Vollausschlag) linear in&#10;Prozent (REAL 0.0-100.0) umrechnen - keine physikalische Kalibrierung (folgt&#10;spaeter)">
 	<Identification Standard="61499-2">
 	</Identification>
-	<VersionInfo Version="1.0" Author="franz" Date="2026-08-30">
+	<VersionInfo Version="1.0" Author="franz" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-08-30">
 	</VersionInfo>
 	<CompilerInfo packageName="MyLib::sys">
 	</CompilerInfo>

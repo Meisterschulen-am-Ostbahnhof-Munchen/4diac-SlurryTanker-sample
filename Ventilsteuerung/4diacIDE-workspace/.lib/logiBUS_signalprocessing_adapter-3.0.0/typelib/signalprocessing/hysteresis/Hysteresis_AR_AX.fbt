@@ -2,11 +2,11 @@
 <FBType Name="Hysteresis_AR_AX" Comment="Analog to Digital with Hysteresis (Switch-on = THRESHOLD + (HYSTERESIS / 2.0),&#10;Switch-off = THRESHOLD - (HYSTERESIS / 2.0))">
 	<Identification Standard="61499-2" Description="Copyright (c) 2023 HR Agrartechnik GmbH&#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0 ">
 	</Identification>
-	<VersionInfo Version="1.2" Author="Gemini CLI" Date="2026-06-01" Remarks="Changed switch-off condition to strict inequality to prevent oscillation.">
+	<VersionInfo Version="1.2" Author="Gemini CLI" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-06-01" Remarks="Changed switch-off condition to strict inequality to prevent oscillation.">
 	</VersionInfo>
-	<VersionInfo Version="1.1" Author="Gemini CLI" Date="2026-06-01" Remarks="Updated hysteresis documentation and formula clarity.">
+	<VersionInfo Version="1.1" Author="Gemini CLI" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-06-01" Remarks="Updated hysteresis documentation and formula clarity.">
 	</VersionInfo>
-	<VersionInfo Version="1.0" Author="4diac IDE" Date="2026-05-08">
+	<VersionInfo Version="1.0" Author="4diac IDE" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-05-08">
 	</VersionInfo>
 	<CompilerInfo packageName="logiBUS::signalprocessing::hysteresis">
 	</CompilerInfo>

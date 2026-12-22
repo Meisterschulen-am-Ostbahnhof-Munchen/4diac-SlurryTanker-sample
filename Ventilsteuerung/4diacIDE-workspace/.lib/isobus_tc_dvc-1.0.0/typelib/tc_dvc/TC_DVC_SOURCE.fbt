@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FBType Name="TC_DVC_SOURCE" Comment="Filter für die DVC-Auswahl des TC-Clients: von welchen Anbaugeräten eine DVC übertragen wird">
+	<Identification Standard="61499-2" Description="Konfiguriert die DVC-Auswahl der Firmware (Ventilsteuerung/DVC_AUSWAHL.md). Die Auswahl, der Prüfsummenvergleich, die Übertragung per FS-Client und der Neustart des TC-Clients laufen in der Firmware. \n&#10;Ein Anbaugerät ist zugelassen, wenn für ein Paar n gilt: (NAME des Anbaugeräts AND MASK_n) = (NAME_n AND MASK_n). Ein Paar zählt nur, wenn MASK_n nicht 0 ist. Für alle Anbaugeräte von HR Agrartechnik: NAME_1.wManufCode = 1116, nur MASK_1.wManufCode = 16#7FF. \n&#10;Ohne diesen Baustein oder mit QI = FALSE wird keine DVC übertragen. Es gilt dann die lokale DVC zum NAME oder die Ausweich-DVC. \n&#10;Ein INIT mit geändertem Filter prüft die bekannten Anbaugeräte sofort neu. Bei mehreren Instanzen gilt das letzte INIT (Warnung im Log). \n&#10;IND kommt, wenn die Firmware eine Änderung meldet (andere DVC, Wechsel wartet, Wechsel ausgeführt).">
+	</Identification>
+	<VersionInfo Version="1.0" Author="Franz Höpfinger" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-12-17" Remarks="Schnittstelle nach DVC_AUSWAHL.md, Frage 12">
+	</VersionInfo>
+	<CompilerInfo packageName="isobus::tc_dvc">
+		<Import declaration="isobus::pgn::NAMEFIELD_T"/>
+	</CompilerInfo>
+	<InterfaceList>
+		<EventInputs>
+			<Event Name="INIT" Type="EInit" Comment="Filter an die Firmware übergeben">
+				<With Var="QI"/>
+				<With Var="NAME_1"/>
+				<With Var="MASK_1"/>
+				<With Var="NAME_2"/>
+				<With Var="MASK_2"/>
+				<With Var="NAME_3"/>
+				<With Var="MASK_3"/>
+				<With Var="NAME_4"/>
+				<With Var="MASK_4"/>
+			</Event>
+			<Event Name="REQ" Type="Event" Comment="Aktuellen Stand der DVC-Auswahl abfragen">
+			</Event>
+		</EventInputs>
+		<EventOutputs>
+			<Event Name="INITO" Type="EInit" Comment="Filter übernommen">
+				<With Var="QO"/>
+				<With Var="STATUS"/>
+			</Event>
+			<Event Name="CNF" Type="Event" Comment="Stand der DVC-Auswahl">
+				<With Var="QO"/>
+				<With Var="STATUS"/>
+				<With Var="DVC_FILE"/>
+				<With Var="SOURCE"/>
+				<With Var="IMPL_NAME"/>
+				<With Var="PENDING"/>
+			</Event>
+			<Event Name="IND" Type="Event" Comment="Die Firmware meldet eine Änderung der DVC-Auswahl">
+				<With Var="QO"/>
+				<With Var="STATUS"/>
+				<With Var="DVC_FILE"/>
+				<With Var="SOURCE"/>
+				<With Var="IMPL_NAME"/>
+				<With Var="PENDING"/>
+			</Event>
+		</EventOutputs>
+		<InputVars>
+			<VarDeclaration Name="QI" Type="BOOL" Comment="TRUE = Filter aktiv, FALSE = keine DVC übertragen"/>
+			<VarDeclaration Name="NAME_1" Type="isobus::pgn::NAMEFIELD_T" Comment="Sollwert des NAME für Paar 1"/>
+			<VarDeclaration Name="MASK_1" Type="isobus::pgn::NAMEFIELD_T" Comment="Maske für Paar 1, alle Felder 0 = Paar nicht benutzt" InitialValue="(bSelfConf := FALSE, bIndGroup := 0, bDevClassInst := 0, bDevClass := 0, bReserved := FALSE, bFunction := 0, bFunctionInst := 0, bEcuInstance := 0, wManufCode := 0, dwIdentNumb := 0)"/>
+			<VarDeclaration Name="NAME_2" Type="isobus::pgn::NAMEFIELD_T" Comment="Sollwert des NAME für Paar 2"/>
+			<VarDeclaration Name="MASK_2" Type="isobus::pgn::NAMEFIELD_T" Comment="Maske für Paar 2, alle Felder 0 = Paar nicht benutzt" InitialValue="(bSelfConf := FALSE, bIndGroup := 0, bDevClassInst := 0, bDevClass := 0, bReserved := FALSE, bFunction := 0, bFunctionInst := 0, bEcuInstance := 0, wManufCode := 0, dwIdentNumb := 0)"/>
+			<VarDeclaration Name="NAME_3" Type="isobus::pgn::NAMEFIELD_T" Comment="Sollwert des NAME für Paar 3"/>
+			<VarDeclaration Name="MASK_3" Type="isobus::pgn::NAMEFIELD_T" Comment="Maske für Paar 3, alle Felder 0 = Paar nicht benutzt" InitialValue="(bSelfConf := FALSE, bIndGroup := 0, bDevClassInst := 0, bDevClass := 0, bReserved := FALSE, bFunction := 0, bFunctionInst := 0, bEcuInstance := 0, wManufCode := 0, dwIdentNumb := 0)"/>
+			<VarDeclaration Name="NAME_4" Type="isobus::pgn::NAMEFIELD_T" Comment="Sollwert des NAME für Paar 4"/>
+			<VarDeclaration Name="MASK_4" Type="isobus::pgn::NAMEFIELD_T" Comment="Maske für Paar 4, alle Felder 0 = Paar nicht benutzt" InitialValue="(bSelfConf := FALSE, bIndGroup := 0, bDevClassInst := 0, bDevClass := 0, bReserved := FALSE, bFunction := 0, bFunctionInst := 0, bEcuInstance := 0, wManufCode := 0, dwIdentNumb := 0)"/>
+		</InputVars>
+		<OutputVars>
+			<VarDeclaration Name="QO" Type="BOOL" Comment="TRUE = Firmware hat den Aufruf angenommen"/>
+			<VarDeclaration Name="STATUS" Type="STRING" Comment="Klartext zum Stand oder Fehler"/>
+			<VarDeclaration Name="DVC_FILE" Type="STRING" Comment="Dateiname der aktiven DVC in /data, leer = keine"/>
+			<VarDeclaration Name="SOURCE" Type="USINT" Comment="Herkunft der aktiven DVC: 0 = kein DDOP, 1 = Ausweich-DVC, 2 = lokal zum NAME, 3 = gerade übertragen"/>
+			<VarDeclaration Name="IMPL_NAME" Type="isobus::pgn::NAMEFIELD_T" Comment="NAME des Anbaugeräts, zu dem die aktive DVC gehört"/>
+			<VarDeclaration Name="PENDING" Type="BOOL" Comment="TRUE = ein Wechsel wartet auf das Ende des laufenden Auftrags"/>
+		</OutputVars>
+	</InterfaceList>
+	<Attribute Name="eclipse4diac::core::TypeHash" Value="''"/>
+</FBType>

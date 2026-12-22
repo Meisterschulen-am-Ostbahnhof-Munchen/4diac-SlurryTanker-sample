@@ -2,7 +2,7 @@
 <FBType Name="AUDI_EQ" Comment="equal (IN1 = IN2 = TRUE)">
 	<Identification Standard="61131-3" Classification="standard comparison function" Description="Copyright (c) 2013 TU Wien ACIN\n \nThis program and the accompanying materials are made\navailable under the terms of the Eclipse Public License 2.0\nwhich is available at https://www.eclipse.org/legal/epl-2.0/\n\nSPDX-License-Identifier: EPL-2.0">
 	</Identification>
-	<VersionInfo Version="3.0" Author="Patrick Aigner" Date="2025-04-14" Remarks="changed package">
+	<VersionInfo Version="3.0" Author="Patrick Aigner" Organization="Eclipse Foundation" Date="2025-04-14" Remarks="changed package">
 	</VersionInfo>
 	<VersionInfo Organization="TU Wien ACIN" Version="1.0" Author="Monika Wenger" Date="2013-03-13">
 	</VersionInfo>

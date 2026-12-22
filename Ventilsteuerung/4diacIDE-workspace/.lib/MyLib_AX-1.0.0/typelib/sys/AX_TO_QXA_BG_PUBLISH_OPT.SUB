@@ -2,6 +2,8 @@
 <SubAppType Name="AX_TO_QXA_BG_PUBLISH_OPT" Comment="Wie AX_TO_QXA_BG_PUBLISH, aber physischer Ausgang getrennt gegatet:&#10;Hintergrund+State-Publish laufen immer (QI/INIT), nur DigitalOutput haengt an&#10;QI_Output/INIT_Output (z.B. Option Klassisch vs. PVEA auf gemeinsamem Pin).">
 	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
 	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.1" Author="Franz Höpfinger" Date="2026-12-20" Remarks="Blöcke in die Reihenfolge nach XSD gebracht (Interface: Events vor Variablen; Netzwerk: Event-, Data-, AdapterConnections), keine funktionale Änderung">
+	</VersionInfo>
 	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-10-16" Remarks="Kopie von AX_TO_QXA_BG_PUBLISH v1.2 (Franz: 'Die Lib Typen KOPIEREN und die Kopie aendern') - QI/INIT gelten nur noch fuer Hintergrund+Publish, neuer QI_Output/INIT_Output/INITO_Output/QO_Output nur fuer DigitalOutput. Grund: bei Igel/Elevator=PVEA blieb mit dem Ausgang auch SoftKey-Hintergrund und State-Publish tot.">
 	</VersionInfo>
 	<CompilerInfo packageName="MyLib::sys">
@@ -45,6 +47,14 @@
 		</FB>
 		<FB Name="AND_QO" Type="iec61131::booleanOperators::AND_BOOL_2" x="1700" y="2700">
 		</FB>
+		<EventConnections>
+			<Connection Source="INIT_Output" Destination="DigitalOutput.INIT" dx1="600"/>
+			<Connection Source="DigitalOutput.INITO" Destination="INITO_Output" dx2="80" dy="-420"/>
+			<Connection Source="INIT" Destination="GreenWhiteBackground_AX.INIT" dx1="600"/>
+			<Connection Source="GreenWhiteBackground_AX.INITO" Destination="PUBLISH_STATE.INIT"/>
+			<Connection Source="PUBLISH_STATE.INITO" Destination="INITO" dx2="80" dy="-420"/>
+			<Connection Source="PUBLISH_STATE.INITO" Destination="AND_QO.REQ"/>
+		</EventConnections>
 		<DataConnections>
 			<Connection Source="u16ObjId" Destination="GreenWhiteBackground_AX.u16ObjId" dx1="1400">
 				<Attribute Name="Visible" Value="false"/>
@@ -68,14 +78,6 @@
 			<Connection Source="AND_QO.OUT" Destination="QO"/>
 			<Connection Source="DigitalOutput.QO" Destination="QO_Output"/>
 		</DataConnections>
-		<EventConnections>
-			<Connection Source="INIT_Output" Destination="DigitalOutput.INIT" dx1="600"/>
-			<Connection Source="DigitalOutput.INITO" Destination="INITO_Output" dx2="80" dy="-420"/>
-			<Connection Source="INIT" Destination="GreenWhiteBackground_AX.INIT" dx1="600"/>
-			<Connection Source="GreenWhiteBackground_AX.INITO" Destination="PUBLISH_STATE.INIT"/>
-			<Connection Source="PUBLISH_STATE.INITO" Destination="INITO" dx2="80" dy="-420"/>
-			<Connection Source="PUBLISH_STATE.INITO" Destination="AND_QO.REQ"/>
-		</EventConnections>
 		<AdapterConnections>
 			<Connection Source="IN" Destination="AX_SPLIT_3.IN" dx1="600"/>
 			<Connection Source="AX_SPLIT_3.OUT1" Destination="DigitalOutput.OUT" dx1="600"/>

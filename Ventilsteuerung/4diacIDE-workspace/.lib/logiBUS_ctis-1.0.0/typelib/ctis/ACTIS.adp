@@ -2,7 +2,7 @@
 <AdapterType Name="ACTIS" Comment="CTIS coupling between the firmware FB CTIS_LINK (plug) and the application (socket, e.g. CTIS_LINK_SPLIT)">
 	<Identification Standard="61499-1" Description="Copyright (c) 2026 HR Agrartechnik GmbH&#10;&#10;This program and the accompanying materials are made available under the terms of the Eclipse Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0/&#10;&#10;SPDX-License-Identifier: EPL-2.0&#10;&#10;Plug side = firmware (FB CTIS_LINK), socket side = application. Outputs go from the firmware to the application (PEER, RCMD), inputs from the application to the firmware (SET, CMD).&#10;Partner slots 1 and 2 are fixed: a partner keeps its slot by its NAME, also after an address change. CompCon (compressor unit, Compressor Control) is a normal partner with DevClass 13.">
 	</Identification>
-	<VersionInfo Version="1.0" Author="Franz Höpfinger" Date="2026-11-30" Remarks="initial API and implementation and/or initial documentation">
+	<VersionInfo Version="1.0" Author="Franz Höpfinger" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-11-30" Remarks="initial API and implementation and/or initial documentation">
 	</VersionInfo>
 	<CompilerInfo packageName="logiBUS::ctis">
 	</CompilerInfo>

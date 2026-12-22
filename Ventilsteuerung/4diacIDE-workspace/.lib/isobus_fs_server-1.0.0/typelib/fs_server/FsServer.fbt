@@ -2,7 +2,7 @@
 <FBType Name="FsServer" Comment="Status and messages of the own file server of logiBUS">
 	<Identification Standard="61499-2" Description="The own ISO 11783-13 file server of logiBUS: one volume \\LOGIBUS\ = /data/fs with quota. \n&#10;Switched on with PART_13_FS = 1 in /data/functionalities.ini (restart), quota PART_13_FS_QUOTA_KB, bus share PART_13_FS_BUS_SHARE. \n&#10;IND for every file a client has written (closed after writing), with the local path. \n&#10;CHG when bRunning, u8Clients or u8OpenFiles changes (no polling with REQ needed). \n&#10;Only one FsServer per device: a second instance takes the messages over.">
 	</Identification>
-	<VersionInfo Version="1.0" Author="Franz Höpfinger" Date="2026-11-26" Remarks="initial API and implementation and/or initial documentation">
+	<VersionInfo Version="1.0" Author="Franz Höpfinger" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-11-26" Remarks="initial API and implementation and/or initial documentation">
 	</VersionInfo>
 	<CompilerInfo packageName="isobus::fs_server">
 	</CompilerInfo>

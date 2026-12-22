@@ -2,7 +2,7 @@
 <FBType Name="TimeTicker" Comment="Composite FB wrapping other FBs">
 	<Identification Standard="61499-2">
 	</Identification>
-	<VersionInfo Version="1.0" Author="franz" Date="2026-08-15">
+	<VersionInfo Version="1.0" Author="franz" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-08-15">
 	</VersionInfo>
 	<CompilerInfo packageName="adapter::events::TimeOut">
 	</CompilerInfo>

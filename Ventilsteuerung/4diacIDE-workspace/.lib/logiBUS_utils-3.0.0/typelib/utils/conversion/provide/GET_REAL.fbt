@@ -2,7 +2,7 @@
 <FBType Name="GET_REAL" Comment="Reads a REAL value from an InOut variable and provides it as a buffered Output">
 	<Identification Standard="61499-1">
 	</Identification>
-	<VersionInfo Version="1.1" Author="franz" Date="2026-05-07" Remarks="Documentation updated">
+	<VersionInfo Version="1.1" Author="franz" Organization="Meisterschulen am Ostbahnhof, München" Date="2026-05-07" Remarks="Documentation updated">
 	</VersionInfo>
 	<CompilerInfo packageName="logiBUS::utils::conversion::provide">
 	</CompilerInfo>
