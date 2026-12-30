@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="E_DEBOUNCE" Comment="Entprellung für einen BOOL-Eingang, z. B. hinter logiBUS_IX (CNF und IND auf REQ).&#10;Jedes REQ startet die Entprellzeit PT neu (E_RDELAY). Erst wenn PT lang kein REQ mehr kam,&#10;wird IN übernommen: CNF kommt nur, wenn sich Q dadurch ändert. Kürzere Pulse werden verworfen.&#10;Ausnahme: Der erste übernommene Wert nach dem Start wird immer mit CNF ausgegeben, auch FALSE.&#10;Es gibt keine Wartezeit vor INITO, nur Timer-Ereignisse.">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-12-22" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="MyLib::sys">
+	</CompilerInfo>
+	<SubAppInterfaceList>
+		<SubAppEventInputs>
+			<SubAppEvent Name="REQ" Type="Event" Comment="Neuer Eingangswert (CNF und IND des Eingangs)">
+			</SubAppEvent>
+		</SubAppEventInputs>
+		<SubAppEventOutputs>
+			<SubAppEvent Name="CNF" Type="Event" Comment="Entprellter Wert Q hat sich geändert (beim ersten Wert nach dem Start immer)">
+			</SubAppEvent>
+		</SubAppEventOutputs>
+		<InputVars>
+			<VarDeclaration Name="IN" Type="BOOL" Comment="Roher Eingangswert"/>
+			<VarDeclaration Name="PT" Type="TIME" Comment="Entprellzeit: so lange muss ein Wert stabil anstehen" InitialValue="T#50ms"/>
+		</InputVars>
+		<OutputVars>
+			<VarDeclaration Name="Q" Type="BOOL" Comment="Entprellter Wert"/>
+		</OutputVars>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="E_RDELAY" Type="iec61499::events::E_RDELAY" x="-2200" y="-800">
+		</FB>
+		<FB Name="E_D_FF" Type="iec61499::events::E_D_FF" x="1000" y="-800">
+		</FB>
+		<FB Name="E_SWITCH_ERSTER" Type="iec61499::events::E_SWITCH" x="-600" y="400">
+		</FB>
+		<FB Name="E_SR_ERSTER" Type="iec61499::events::E_SR" x="1000" y="1300">
+		</FB>
+		<FB Name="E_SWITCH_WERT" Type="iec61499::events::E_SWITCH" x="1000" y="400">
+		</FB>
+		<Comment Comment="Erster Wert nach dem Start: E_SR_ERSTER ist noch FALSE.&#10;Bei IN = TRUE meldet E_D_FF die Änderung selbst,&#10;bei IN = FALSE kommt CNF über E_SWITCH_WERT.EO0 (Q ist dann FALSE)." x="-2200" y="1300" width="2600" height="600"/>
+		<EventConnections>
+			<Connection Source="REQ" Destination="E_RDELAY.START"/>
+			<Connection Source="E_RDELAY.EO" Destination="E_D_FF.CLK"/>
+			<Connection Source="E_RDELAY.EO" Destination="E_SWITCH_ERSTER.EI"/>
+			<Connection Source="E_SWITCH_ERSTER.EO0" Destination="E_SR_ERSTER.S"/>
+			<Connection Source="E_SWITCH_ERSTER.EO0" Destination="E_SWITCH_WERT.EI"/>
+			<Connection Source="E_D_FF.EO" Destination="CNF"/>
+			<Connection Source="E_SWITCH_WERT.EO0" Destination="CNF"/>
+		</EventConnections>
+		<DataConnections>
+			<Connection Source="PT" Destination="E_RDELAY.DT"/>
+			<Connection Source="IN" Destination="E_D_FF.D"/>
+			<Connection Source="IN" Destination="E_SWITCH_WERT.G"/>
+			<Connection Source="E_SR_ERSTER.Q" Destination="E_SWITCH_ERSTER.G"/>
+			<Connection Source="E_D_FF.Q" Destination="Q"/>
+		</DataConnections>
+	</SubAppNetwork>
+</SubAppType>

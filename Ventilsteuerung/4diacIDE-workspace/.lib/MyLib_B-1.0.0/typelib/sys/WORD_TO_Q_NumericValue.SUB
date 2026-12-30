@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="WORD_TO_Q_NumericValue" Comment="WORD-Wert ueber F_WORD_TO_UDINT auf ein VT-Zahlenfeld (Q_NumericValue)&#10;anzeigen. Generisch, Object ID parametrierbar.&#10;Schwester-Baustein zu MyLib::sys::AW_TO_Q_NumericValue (dort AW-Adapter).">
+	<Identification Standard="61499-2">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-12-22" Remarks="F_WORD_TO_UDINT + Q_NumericValue zusammengefasst, ersetzt das Paar in Uebung_273(d) und Training_19c/20c/20e.">
+	</VersionInfo>
+	<CompilerInfo packageName="MyLib::sys">
+		<Import declaration="isobus::UT::Q::const::IDs::ID_NULL"/>
+	</CompilerInfo>
+	<SubAppInterfaceList>
+		<SubAppEventInputs>
+			<SubAppEvent Name="INIT" Type="EInit" Comment="Initialization Request">
+			</SubAppEvent>
+			<SubAppEvent Name="REQ" Type="Event" Comment="Neuen Wert anzeigen">
+			</SubAppEvent>
+		</SubAppEventInputs>
+		<SubAppEventOutputs>
+			<SubAppEvent Name="INITO" Type="EInit" Comment="Initialization Confirm">
+			</SubAppEvent>
+			<SubAppEvent Name="CNF" Type="Event" Comment="Wert an VT gesendet">
+			</SubAppEvent>
+		</SubAppEventOutputs>
+		<InputVars>
+			<VarDeclaration Name="QI" Type="BOOL" Comment="Quality Input - TRUE to enable service" InitialValue="TRUE"/>
+			<VarDeclaration Name="u16ObjId" Type="UINT" Comment="Object ID" InitialValue="ID_NULL"/>
+			<VarDeclaration Name="IN" Type="WORD" Comment="Anzuzeigender WORD-Wert"/>
+		</InputVars>
+		<OutputVars>
+			<VarDeclaration Name="QO" Type="BOOL" Comment="Quality Output - TRUE if service executed successfully"/>
+		</OutputVars>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="F_WORD_TO_UDINT" Type="iec61131::conversion::F_WORD_TO_UDINT" x="-700" y="-100">
+		</FB>
+		<FB Name="Q_NumericValue" Type="isobus::UT::Q::Q_NumericValue" x="1400" y="-900">
+		</FB>
+		<EventConnections>
+			<Connection Source="REQ" Destination="F_WORD_TO_UDINT.REQ" dx1="760"/>
+			<Connection Source="F_WORD_TO_UDINT.CNF" Destination="Q_NumericValue.REQ" dx1="573.33"/>
+			<Connection Source="Q_NumericValue.CNF" Destination="CNF"/>
+			<Connection Source="INIT" Destination="Q_NumericValue.INIT"/>
+			<Connection Source="Q_NumericValue.INITO" Destination="INITO"/>
+		</EventConnections>
+		<DataConnections>
+			<Connection Source="IN" Destination="F_WORD_TO_UDINT.IN" dx1="613.33"/>
+			<Connection Source="F_WORD_TO_UDINT.OUT" Destination="Q_NumericValue.u32NewValue" dx1="680"/>
+			<Connection Source="u16ObjId" Destination="Q_NumericValue.u16ObjId" dx1="446.67">
+				<Attribute Name="Visible" Value="false"/>
+			</Connection>
+			<Connection Source="QI" Destination="Q_NumericValue.QI" dx1="446.67"/>
+			<Connection Source="Q_NumericValue.QO" Destination="QO" dx1="2360"/>
+		</DataConnections>
+	</SubAppNetwork>
+</SubAppType>
