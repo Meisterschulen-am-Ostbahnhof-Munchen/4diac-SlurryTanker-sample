@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="AX_DEBOUNCE" Comment="Entprellung für einen AX-Eingang, z. B. hinter logiBUS_IXA (Socket IN, Plug Q).&#10;Jeder Wert am Socket IN startet die Entprellzeit PT neu (E_RDELAY). Erst wenn PT lang kein neuer Wert&#10;kam, wird er übernommen: Q meldet sich nur, wenn sich der Wert dadurch ändert. Kürzere Pulse werden verworfen.&#10;Ausnahme: Der erste übernommene Wert nach dem Start wird immer an Q ausgegeben, auch FALSE.&#10;Es gibt keine Wartezeit vor INITO, nur Timer-Ereignisse. B-Fassung: MyLib::sys::E_DEBOUNCE.">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-12-22" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="MyLib::sys">
+	</CompilerInfo>
+	<SubAppInterfaceList>
+		<InputVars>
+			<VarDeclaration Name="PT" Type="TIME" Comment="Entprellzeit: so lange muss ein Wert stabil anstehen" InitialValue="T#50ms"/>
+		</InputVars>
+		<Sockets>
+			<AdapterDeclaration Name="IN" Type="adapter::types::unidirectional::AX" Comment="Roher Eingangswert"/>
+		</Sockets>
+		<Plugs>
+			<AdapterDeclaration Name="Q" Type="adapter::types::unidirectional::AX" Comment="Entprellter Wert"/>
+		</Plugs>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="AX_X_TO_BOOL" Type="adapter::conversion::unidirectional::AX_X_TO_BOOL" x="-4600" y="400">
+		</FB>
+		<FB Name="E_RDELAY" Type="iec61499::events::E_RDELAY" x="-2200" y="-800">
+		</FB>
+		<FB Name="E_D_FF" Type="iec61499::events::E_D_FF" x="1000" y="-800">
+		</FB>
+		<FB Name="E_SWITCH_ERSTER" Type="iec61499::events::E_SWITCH" x="-600" y="400">
+		</FB>
+		<FB Name="E_SR_ERSTER" Type="iec61499::events::E_SR" x="1000" y="1300">
+		</FB>
+		<FB Name="E_SWITCH_WERT" Type="iec61499::events::E_SWITCH" x="1000" y="400">
+		</FB>
+		<FB Name="AX_BOOL_TO_X" Type="adapter::conversion::unidirectional::AX_BOOL_TO_X" x="2600" y="-800">
+		</FB>
+		<Comment Comment="Erster Wert nach dem Start: E_SR_ERSTER ist noch FALSE.&#10;Bei IN = TRUE meldet E_D_FF die Änderung selbst,&#10;bei IN = FALSE kommt Q über E_SWITCH_WERT.EO0 (Wert FALSE)." x="-2200" y="1300" width="2600" height="600"/>
+		<EventConnections>
+			<Connection Source="AX_X_TO_BOOL.CNF" Destination="E_RDELAY.START"/>
+			<Connection Source="E_RDELAY.EO" Destination="E_D_FF.CLK"/>
+			<Connection Source="E_RDELAY.EO" Destination="E_SWITCH_ERSTER.EI"/>
+			<Connection Source="E_SWITCH_ERSTER.EO0" Destination="E_SR_ERSTER.S"/>
+			<Connection Source="E_SWITCH_ERSTER.EO0" Destination="E_SWITCH_WERT.EI"/>
+			<Connection Source="E_D_FF.EO" Destination="AX_BOOL_TO_X.REQ"/>
+			<Connection Source="E_SWITCH_WERT.EO0" Destination="AX_BOOL_TO_X.REQ"/>
+		</EventConnections>
+		<DataConnections>
+			<Connection Source="PT" Destination="E_RDELAY.DT"/>
+			<Connection Source="AX_X_TO_BOOL.IN" Destination="E_D_FF.D"/>
+			<Connection Source="AX_X_TO_BOOL.IN" Destination="E_SWITCH_WERT.G"/>
+			<Connection Source="E_SR_ERSTER.Q" Destination="E_SWITCH_ERSTER.G"/>
+			<Connection Source="E_D_FF.Q" Destination="AX_BOOL_TO_X.OUT"/>
+		</DataConnections>
+		<AdapterConnections>
+			<Connection Source="IN" Destination="AX_X_TO_BOOL.AX_IN"/>
+			<Connection Source="AX_BOOL_TO_X.AX_OUT" Destination="Q"/>
+		</AdapterConnections>
+	</SubAppNetwork>
+</SubAppType>
